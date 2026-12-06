@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>G Karthik Goud — IIT Tirupati</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -560,18 +559,101 @@ footer{
 .shine-card:hover::after{
   left:120%;transition:left 0.7s ease;
 }
+
+/* Dark theme and Times New Roman typography */
+:root{
+  --black:#080c14;
+  --deep:#0e1521;
+  --card:#131d2b;
+  --border:#263449;
+  --blue:#73a7ff;
+  --violet:#b09aff;
+  --cyan:#63d5ce;
+  --white:#f2f5fb;
+  --muted:#9aa8bb;
+  --text:#d5deeb;
+}
+html,body,body *{font-family:"Times New Roman",Times,serif!important}
+body{cursor:auto;background:var(--black);color:var(--text)}
+body::before{display:none}
+nav{padding:18px 6vw;background:rgba(8,12,20,.88);border-bottom-color:var(--border)}
+.nav-logo{color:var(--white)}
+.nav-links a{color:var(--muted)}
+.nav-dot{animation:none}
+#hero{min-height:88vh;align-items:flex-start;padding:150px 8vw 110px}
+.hero-bg{
+  background:
+    radial-gradient(ellipse 52% 58% at 82% 28%,rgba(79,143,255,.16),transparent 70%),
+    radial-gradient(ellipse 45% 45% at 68% 88%,rgba(34,211,238,.10),transparent 70%);
+}
+#canvas-bg{display:none}
+.hero-content{text-align:left;max-width:820px}
+.hero-eyebrow{color:var(--blue);background:rgba(79,143,255,.08);border-color:rgba(79,143,255,.24)}
+.hero-role{color:var(--muted)}
+.typewriter-wrap{color:var(--text)}
+.cursor-blink{display:none}
+.hero-desc{margin-left:0;color:var(--muted)}
+.hero-cta{justify-content:flex-start}
+.btn-primary{cursor:pointer;box-shadow:0 10px 24px rgba(49,94,232,.22)}
+.btn-primary::before{display:none}
+.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn-secondary{cursor:pointer}
+.btn-secondary:hover{background:rgba(115,167,255,.08)}
+.scroll-hint{left:8vw;transform:none;align-items:flex-start}
+.scroll-line{background:linear-gradient(to bottom,var(--blue),transparent);animation:none}
+section{padding:100px 6vw}
+.section-title{color:var(--white);margin-bottom:48px}
+.stats-bar{background:var(--card);border-color:var(--border);box-shadow:0 16px 40px rgba(0,0,0,.2)}
+.stat-item{border-color:var(--border)}
+.stat-item:hover{background:transparent}
+.stat-num{background:none;-webkit-text-fill-color:var(--blue);color:var(--blue)}
+#about,#skills,#certs{background:var(--deep)}
+.about-card,.project-card,.hex-skill,.cert-card,.course-pill,.contact-link{
+  background:var(--card);border-color:var(--border);box-shadow:0 12px 32px rgba(0,0,0,.16)
+}
+.about-card::before{display:none}
+.project-card{cursor:auto;transition:border-color .2s ease,box-shadow .2s ease}
+.project-card::before{display:none}
+.project-card:hover{transform:none;border-color:#526b91;box-shadow:0 18px 38px rgba(0,0,0,.28)}
+.project-card.featured{grid-column:span 1}
+.project-title{color:var(--white)}
+.project-desc,.project-bullets li{color:var(--muted)}
+.project-tags{margin-bottom:24px}
+.tag{color:var(--muted);background:#0d1521}
+.project-card:hover .tag{border-color:var(--border);color:var(--muted)}
+.project-link{color:var(--blue);transition:color .2s ease}
+.project-link:hover{gap:8px;color:#a8c8ff}
+.hex-skill,.course-pill,.cert-card,.contact-link{cursor:auto;transition:border-color .2s ease,background .2s ease}
+.hex-skill:hover,.course-pill:hover,.cert-card:hover,.contact-link:hover{
+  transform:none;box-shadow:none;background:#182538;border-color:#526b91;color:var(--white)
+}
+.role-item::before{display:none}
+.role-item:hover::before{width:0}
+.role-title,.cert-name,.skill-name{color:var(--white)}
+.contact-link:hover{transform:none}
+footer{background:var(--deep);border-color:var(--border)}
+.reveal,.reveal.visible{opacity:1;transform:none;transition:none}
+.shine-card::after{display:none}
+#preloader,#cursor,#cursor-ring{display:none}
+@media(max-width:768px){
+  #hero{min-height:unset;padding:130px 24px 100px}
+  nav{padding:16px 24px}
+  .nav-links{display:flex;gap:12px;max-width:calc(100% - 78px);overflow-x:auto;scrollbar-width:none}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{font-size:11px;white-space:nowrap}
+  section{padding:76px 24px}
+  .scroll-hint{left:24px}
+  .projects-grid{grid-template-columns:1fr}
+  .stats-bar{grid-template-columns:1fr}
+  .stat-item{border-right:none;border-bottom:1px solid var(--border)}
+  .stat-item:last-child{border-bottom:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
-
-<!-- PRELOADER -->
-<div id="preloader">
-  <span class="loader-text">INITIALIZING_</span>
-</div>
-
-<!-- CUSTOM CURSOR -->
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
 
 <!-- NAV -->
 <nav id="navbar">
@@ -588,7 +670,6 @@ footer{
 <!-- HERO -->
 <section id="hero">
   <div class="hero-bg"></div>
-  <canvas id="canvas-bg"></canvas>
   <div class="hero-content">
     <div class="hero-eyebrow">
       <span style="width:6px;height:6px;background:var(--blue);border-radius:50%;display:inline-block"></span>
@@ -596,9 +677,7 @@ footer{
     </div>
     <h1 class="hero-name">G <span>Karthik</span> Goud</h1>
     <div class="hero-role">Computer Science Engineer</div>
-    <div class="typewriter-wrap">
-      I build <span id="typewriter">Full-Stack Apps</span><span class="cursor-blink">_</span>
-    </div>
+    <div class="typewriter-wrap">I build <span id="typewriter">thoughtful digital products</span></div>
     <p class="hero-desc">
       An engineer who bridges ideas and execution. From AI-powered landscape designers to ML-driven water analysis — I craft software that doesn't just work, it impresses.
     </p>
@@ -614,7 +693,7 @@ footer{
 </section>
 
 <!-- STATS -->
-<div class="container" style="padding:0 40px;transform:translateY(-30px)">
+<div class="container" style="padding:0 40px">
   <div class="stats-bar reveal">
     <div class="stat-item">
       <span class="stat-num">7.78</span>
@@ -702,14 +781,52 @@ footer{
           <span class="tag">AI/ML</span><span class="tag">REST APIs</span>
           <span class="tag">JavaScript</span>
         </div>
-        <a href="https://github.com/karthikgoud24" class="project-link" target="_blank">
-          View on GitHub
+        <a href="https://neo-garden-enhanced-ue33-rkqzr7g1o.vercel.app/" class="project-link" target="_blank" rel="noopener noreferrer">
+          Visit live site
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </div>
+
+      <div class="project-card shine-card reveal">
+        <div class="project-num">02</div>
+        <div class="project-icon">🛡️</div>
+        <div class="project-title">SentinelAI</div>
+        <p class="project-desc">An AI-powered fraud detection and cyber safety platform for identifying counterfeit currency and suspicious messages.</p>
+        <ul class="project-bullets">
+          <li>Brings counterfeit currency and fraudulent message checks into one experience</li>
+          <li>Focused on practical scam awareness and safer digital interactions</li>
+        </ul>
+        <div class="project-tags">
+          <span class="tag">AI</span><span class="tag">Fraud detection</span>
+          <span class="tag">Cyber safety</span>
+        </div>
+        <a href="https://sentinelai-frontend-nu.vercel.app/" class="project-link" target="_blank" rel="noopener noreferrer">
+          Visit live site
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
         </a>
       </div>
 
       <div class="project-card shine-card reveal reveal-delay-1">
-        <div class="project-num">02</div>
+        <div class="project-num">03</div>
+        <div class="project-icon">📄</div>
+        <div class="project-title">DocuMerge</div>
+        <p class="project-desc">A streamlined document utility for collecting, converting, and combining files in a single web experience.</p>
+        <ul class="project-bullets">
+          <li>Brings common document workflows together in one place</li>
+          <li>Designed to make file preparation quick and straightforward</li>
+        </ul>
+        <div class="project-tags">
+          <span class="tag">Document tools</span><span class="tag">File conversion</span>
+          <span class="tag">Web app</span>
+        </div>
+        <a href="https://documerge.onrender.com/" class="project-link" target="_blank" rel="noopener noreferrer">
+          Visit live site
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </div>
+
+      <div class="project-card shine-card reveal reveal-delay-1">
+        <div class="project-num">04</div>
         <div class="project-icon">💧</div>
         <div class="project-title">Aqua Insights</div>
         <p class="project-desc">Water Quality Analysis & Visualization App with a modern animated UI and an ML model for potability prediction.</p>
@@ -729,7 +846,7 @@ footer{
       </div>
 
       <div class="project-card shine-card reveal reveal-delay-2">
-        <div class="project-num">03</div>
+        <div class="project-num">05</div>
         <div class="project-icon">🏦</div>
         <div class="project-title">Banking System</div>
         <p class="project-desc">Desktop banking application built with Java Swing implementing core banking functionalities with role-based access control.</p>
@@ -918,193 +1035,15 @@ footer{
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-copy">© 2025 <span>G Karthik Goud</span> · IIT Tirupati</div>
+  <div class="footer-copy">© 2026 <span>G Karthik Goud</span> · IIT Tirupati</div>
   <div class="footer-made">Crafted with <span style="color:var(--blue)">precision</span> · karthikgoud24</div>
 </footer>
 
 <script>
-// PRELOADER
-window.addEventListener('load',()=>{
-  setTimeout(()=>{
-    document.getElementById('preloader').classList.add('hidden');
-  },1000);
+document.querySelectorAll('.skill-fill').forEach(bar=>{
+  bar.style.width=bar.dataset.width+'%';
 });
 
-// CURSOR
-const cursor=document.getElementById('cursor');
-const ring=document.getElementById('cursor-ring');
-let mouseX=0,mouseY=0,ringX=0,ringY=0;
-document.addEventListener('mousemove',e=>{
-  mouseX=e.clientX;mouseY=e.clientY;
-  cursor.style.left=mouseX+'px';
-  cursor.style.top=mouseY+'px';
-  cursor.style.transform='translate(-50%,-50%)';
-});
-function animateRing(){
-  ringX+=(mouseX-ringX)*0.12;
-  ringY+=(mouseY-ringY)*0.12;
-  ring.style.left=ringX+'px';
-  ring.style.top=ringY+'px';
-  requestAnimationFrame(animateRing);
-}
-animateRing();
-document.querySelectorAll('a,button,[class*="card"],[class*="btn"],[class*="link"],[class*="pill"],[class*="skill"]').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{
-    cursor.style.transform='translate(-50%,-50%) scale(2.5)';
-    cursor.style.opacity='0.5';
-    ring.style.transform='translate(-50%,-50%) scale(1.5)';
-    ring.style.borderColor='rgba(139,92,246,0.6)';
-  });
-  el.addEventListener('mouseleave',()=>{
-    cursor.style.transform='translate(-50%,-50%) scale(1)';
-    cursor.style.opacity='1';
-    ring.style.transform='translate(-50%,-50%) scale(1)';
-    ring.style.borderColor='rgba(79,143,255,0.4)';
-  });
-});
-
-// PARTICLE CANVAS
-const canvas=document.getElementById('canvas-bg');
-const ctx=canvas.getContext('2d');
-let W,H,particles=[];
-function resize(){
-  W=canvas.width=window.innerWidth;
-  H=canvas.height=window.innerHeight;
-}
-resize();
-window.addEventListener('resize',resize);
-class Particle{
-  constructor(){this.reset()}
-  reset(){
-    this.x=Math.random()*W;
-    this.y=Math.random()*H;
-    this.vx=(Math.random()-0.5)*0.3;
-    this.vy=(Math.random()-0.5)*0.3;
-    this.r=Math.random()*1.5+0.5;
-    this.opacity=Math.random()*0.4+0.1;
-    this.color=Math.random()>0.6?'79,143,255':'139,92,246';
-  }
-  update(){
-    this.x+=this.vx;this.y+=this.vy;
-    if(this.x<0||this.x>W||this.y<0||this.y>H)this.reset();
-  }
-  draw(){
-    ctx.beginPath();
-    ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
-    ctx.fillStyle=`rgba(${this.color},${this.opacity})`;
-    ctx.fill();
-  }
-}
-for(let i=0;i<120;i++)particles.push(new Particle());
-let mx=W/2,my=H/2;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
-function drawCanvas(){
-  ctx.clearRect(0,0,W,H);
-  // Connection lines
-  for(let i=0;i<particles.length;i++){
-    for(let j=i+1;j<particles.length;j++){
-      const dx=particles[i].x-particles[j].x;
-      const dy=particles[i].y-particles[j].y;
-      const dist=Math.sqrt(dx*dx+dy*dy);
-      if(dist<100){
-        ctx.beginPath();
-        ctx.moveTo(particles[i].x,particles[i].y);
-        ctx.lineTo(particles[j].x,particles[j].y);
-        ctx.strokeStyle=`rgba(79,143,255,${0.06*(1-dist/100)})`;
-        ctx.lineWidth=0.5;
-        ctx.stroke();
-      }
-    }
-    particles[i].update();
-    particles[i].draw();
-  }
-  requestAnimationFrame(drawCanvas);
-}
-drawCanvas();
-
-// TYPEWRITER
-const words=['Full-Stack Apps','AI Systems','Web Experiences','ML Pipelines','Clean Interfaces'];
-let wi=0,ci=0,deleting=false,tw=document.getElementById('typewriter');
-function type(){
-  const w=words[wi];
-  if(!deleting){
-    tw.textContent=w.slice(0,ci+1);
-    ci++;
-    if(ci===w.length){setTimeout(()=>{deleting=true;setTimeout(type,80)},2200);return;}
-  } else {
-    tw.textContent=w.slice(0,ci-1);
-    ci--;
-    if(ci===0){deleting=false;wi=(wi+1)%words.length;}
-  }
-  setTimeout(type,deleting?50:90);
-}
-setTimeout(type,1200);
-
-// SCROLL REVEAL
-const revealEls=document.querySelectorAll('.reveal');
-const observer=new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}
-  });
-},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
-revealEls.forEach(el=>observer.observe(el));
-
-// SKILL BARS
-const skillObserver=new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.querySelectorAll('.skill-fill').forEach(bar=>{
-        bar.style.width=bar.dataset.width+'%';
-      });
-      skillObserver.unobserve(e.target);
-    }
-  });
-},{threshold:0.3});
-document.querySelectorAll('.skill-group').forEach(g=>skillObserver.observe(g));
-
-// 3D TILT ON PROJECT CARDS
-document.querySelectorAll('.project-card').forEach(card=>{
-  card.addEventListener('mousemove',e=>{
-    const rect=card.getBoundingClientRect();
-    const x=e.clientX-rect.left;
-    const y=e.clientY-rect.top;
-    const cx=rect.width/2,cy=rect.height/2;
-    const rx=(y-cy)/cy*6;
-    const ry=-(x-cx)/cx*6;
-    card.style.transform=`translateY(-8px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.01)`;
-  });
-  card.addEventListener('mouseleave',()=>{
-    card.style.transform='';
-    card.style.transition='transform 0.5s cubic-bezier(0.23,1,0.32,1)';
-    setTimeout(()=>{card.style.transition=''},500);
-  });
-});
-
-// NAVBAR SHRINK
-window.addEventListener('scroll',()=>{
-  const nav=document.getElementById('navbar');
-  if(window.scrollY>50){
-    nav.style.padding='12px 40px';
-  } else {
-    nav.style.padding='20px 40px';
-  }
-});
-
-// KONAMI CODE EASTER EGG
-const konami=[38,38,40,40,37,39,37,39,66,65];
-let ki=0;
-document.addEventListener('keydown',e=>{
-  if(e.keyCode===konami[ki]){ki++;if(ki===konami.length){triggerEasterEgg();ki=0;}}else{ki=0;}
-});
-function triggerEasterEgg(){
-  const el=document.createElement('div');
-  el.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(2,2,5,0.95);font-family:Space Mono,monospace;font-size:24px;color:#4f8fff;letter-spacing:0.1em;text-align:center;flex-direction:column;gap:12px;cursor:none';
-  el.innerHTML='<div style="font-size:60px">🚀</div><div>YOU FOUND IT.</div><div style="font-size:14px;color:#6b7280;margin-top:8px">G Karthik Goud · Future 1Cr Engineer</div>';
-  document.body.appendChild(el);
-  setTimeout(()=>{el.style.transition='opacity 0.5s';el.style.opacity='0';setTimeout(()=>el.remove(),500);},2500);
-}
-
-// SMOOTH ACTIVE NAV
 const sections=document.querySelectorAll('section[id]');
 const navLinks=document.querySelectorAll('.nav-links a');
 window.addEventListener('scroll',()=>{
