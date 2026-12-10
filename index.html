@@ -1,1131 +1,298 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>G Karthik Goud — IIT Tirupati</title>
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --black:#020205;
-  --deep:#0a0a12;
-  --card:#0f0f1a;
-  --border:#1e1e2e;
-  --blue:#4f8fff;
-  --violet:#8b5cf6;
-  --cyan:#22d3ee;
-  --white:#f0f0ff;
-  --muted:#6b7280;
-  --text:#c8c8d8;
-}
-html{scroll-behavior:smooth;overflow-x:hidden}
-body{
-  background:var(--black);
-  color:var(--text);
-  font-family:'Inter',sans-serif;
-  cursor:none;
-  overflow-x:hidden;
-}
-
-/* CURSOR */
-#cursor{position:fixed;width:10px;height:10px;background:var(--blue);border-radius:50%;pointer-events:none;z-index:9999;transition:transform 0.15s ease;mix-blend-mode:screen}
-#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(79,143,255,0.4);border-radius:50%;pointer-events:none;z-index:9998;transition:all 0.1s ease;transform:translate(-50%,-50%)}
-body:hover #cursor{transform:translate(-50%,-50%)}
-
-/* NOISE OVERLAY */
-body::before{
-  content:'';
-  position:fixed;
-  inset:0;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-  pointer-events:none;
-  z-index:1000;
-  opacity:0.5;
-}
-
-/* SCROLLBAR */
-::-webkit-scrollbar{width:4px}
-::-webkit-scrollbar-track{background:var(--black)}
-::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
-
-/* NAV */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:500;
-  padding:20px 40px;
-  display:flex;align-items:center;justify-content:space-between;
-  backdrop-filter:blur(20px);
-  background:rgba(2,2,5,0.7);
-  border-bottom:1px solid rgba(255,255,255,0.04);
-  transition:all 0.3s;
-}
-.nav-logo{
-  font-family:'Space Mono',monospace;
-  font-size:14px;color:var(--blue);
-  letter-spacing:0.1em;
-}
-.nav-links{display:flex;gap:32px;list-style:none}
-.nav-links a{
-  font-size:13px;color:var(--muted);text-decoration:none;
-  letter-spacing:0.05em;transition:color 0.2s;
-  font-family:'Space Grotesk',sans-serif;font-weight:500;
-}
-.nav-links a:hover{color:var(--white)}
-.nav-dot{
-  width:8px;height:8px;background:#22c55e;border-radius:50%;
-  display:inline-block;margin-right:8px;
-  animation:pulse-green 2s infinite;
-}
-@keyframes pulse-green{
-  0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0.4)}
-  50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}
-}
-
-/* HERO */
-#hero{
-  min-height:100vh;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  position:relative;overflow:hidden;
-  padding:120px 40px 80px;
-}
-.hero-bg{
-  position:absolute;inset:0;
-  background:
-    radial-gradient(ellipse 80% 60% at 20% 50%, rgba(79,143,255,0.07) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 80% at 80% 30%, rgba(139,92,246,0.06) 0%, transparent 60%),
-    radial-gradient(ellipse 50% 50% at 50% 100%, rgba(34,211,238,0.04) 0%, transparent 50%);
-}
-#canvas-bg{position:absolute;inset:0;z-index:0}
-.hero-content{position:relative;z-index:2;text-align:center;max-width:900px}
-.hero-eyebrow{
-  display:inline-flex;align-items:center;gap:10px;
-  font-family:'Space Mono',monospace;font-size:11px;
-  color:var(--blue);letter-spacing:0.2em;text-transform:uppercase;
-  padding:8px 20px;
-  border:1px solid rgba(79,143,255,0.25);
-  border-radius:100px;
-  background:rgba(79,143,255,0.05);
-  margin-bottom:32px;
-  animation:fadeUp 0.8s ease both;
-}
-.hero-name{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:clamp(52px,8vw,96px);
-  font-weight:700;
-  line-height:1;
-  letter-spacing:-0.03em;
-  color:var(--white);
-  margin-bottom:16px;
-  animation:fadeUp 0.8s 0.1s ease both;
-}
-.hero-name span{
-  background:linear-gradient(135deg,var(--blue),var(--violet),var(--cyan));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-}
-.hero-role{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:clamp(18px,2.5vw,26px);
-  font-weight:300;
-  color:var(--muted);
-  margin-bottom:24px;
-  animation:fadeUp 0.8s 0.2s ease both;
-}
-.typewriter-wrap{
-  display:inline-flex;align-items:center;gap:8px;
-  font-family:'Space Grotesk',sans-serif;
-  font-size:clamp(18px,2.5vw,26px);
-  color:var(--text);
-  animation:fadeUp 0.8s 0.25s ease both;
-}
-#typewriter{color:var(--cyan);font-weight:600}
-.cursor-blink{animation:blink 0.8s step-end infinite;color:var(--blue)}
-@keyframes blink{50%{opacity:0}}
-.hero-desc{
-  max-width:600px;margin:28px auto 0;
-  font-size:16px;line-height:1.8;color:var(--muted);
-  animation:fadeUp 0.8s 0.3s ease both;
-}
-.hero-cta{
-  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
-  margin-top:40px;
-  animation:fadeUp 0.8s 0.4s ease both;
-}
-.btn-primary{
-  padding:14px 32px;border-radius:12px;
-  background:linear-gradient(135deg,var(--blue),var(--violet));
-  color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;
-  text-decoration:none;border:none;cursor:none;
-  transition:all 0.3s;position:relative;overflow:hidden;
-  letter-spacing:0.02em;
-}
-.btn-primary::before{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg,var(--violet),var(--cyan));
-  opacity:0;transition:opacity 0.3s;
-}
-.btn-primary:hover::before{opacity:1}
-.btn-primary span{position:relative;z-index:1}
-.btn-secondary{
-  padding:14px 32px;border-radius:12px;
-  border:1px solid var(--border);
-  color:var(--text);font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:14px;
-  text-decoration:none;cursor:none;
-  transition:all 0.3s;background:transparent;
-  letter-spacing:0.02em;
-}
-.btn-secondary:hover{border-color:var(--blue);color:var(--white);background:rgba(79,143,255,0.05)}
-
-/* SCROLL INDICATOR */
-.scroll-hint{
-  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
-  display:flex;flex-direction:column;align-items:center;gap:8px;
-  animation:fadeUp 1s 0.8s ease both;
-}
-.scroll-hint span{font-size:10px;letter-spacing:0.2em;color:var(--muted);font-family:'Space Mono',monospace}
-.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--blue),transparent);animation:scrollDown 2s ease infinite}
-@keyframes scrollDown{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(0);transform-origin:bottom}}
-
-/* SECTION BASE */
-section{padding:120px 40px}
-.container{max-width:1100px;margin:0 auto}
-.section-label{
-  font-family:'Space Mono',monospace;font-size:11px;
-  color:var(--blue);letter-spacing:0.2em;text-transform:uppercase;
-  margin-bottom:16px;display:block;
-}
-.section-title{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:clamp(32px,4vw,52px);font-weight:700;
-  color:var(--white);line-height:1.1;letter-spacing:-0.02em;
-  margin-bottom:64px;
-}
-.section-title em{
-  font-style:normal;
-  background:linear-gradient(135deg,var(--blue),var(--violet));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-}
-
-/* STATS BAR */
-.stats-bar{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  border:1px solid var(--border);border-radius:16px;
-  overflow:hidden;margin-bottom:0;
-  animation:fadeUp 0.8s 0.5s ease both;
-}
-.stat-item{
-  padding:32px 40px;text-align:center;
-  border-right:1px solid var(--border);
-  transition:background 0.3s;
-}
-.stat-item:last-child{border-right:none}
-.stat-item:hover{background:rgba(79,143,255,0.04)}
-.stat-num{
-  font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;
-  background:linear-gradient(135deg,var(--blue),var(--violet));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  display:block;margin-bottom:4px;
-}
-.stat-label{font-size:12px;color:var(--muted);letter-spacing:0.1em;font-family:'Space Mono',monospace}
-
-/* ABOUT */
-#about{background:var(--deep)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.about-text p{
-  font-size:17px;line-height:1.9;color:var(--muted);
-  margin-bottom:20px;
-}
-.about-text p strong{color:var(--white);font-weight:600}
-.about-card{
-  background:var(--card);border:1px solid var(--border);border-radius:20px;
-  padding:32px;position:relative;overflow:hidden;
-}
-.about-card::before{
-  content:'';position:absolute;top:0;right:0;
-  width:200px;height:200px;
-  background:radial-gradient(circle,rgba(139,92,246,0.1),transparent 70%);
-}
-.about-card-title{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:20px}
-.edu-item{
-  display:flex;flex-direction:column;gap:4px;
-  padding:16px 0;border-bottom:1px solid var(--border);
-}
-.edu-item:last-child{border-bottom:none;padding-bottom:0}
-.edu-deg{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;color:var(--white)}
-.edu-inst{font-size:13px;color:var(--muted)}
-.edu-meta{display:flex;gap:12px;margin-top:4px}
-.edu-score{
-  font-family:'Space Mono',monospace;font-size:12px;
-  color:var(--cyan);
-  background:rgba(34,211,238,0.1);
-  padding:3px 10px;border-radius:100px;
-}
-.edu-year{font-size:12px;color:var(--muted);font-family:'Space Mono',monospace}
-
-/* PROJECTS */
-#projects{background:var(--black)}
-.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px}
-.project-card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:20px;padding:36px;
-  position:relative;overflow:hidden;
-  transition:all 0.4s cubic-bezier(0.23,1,0.32,1);
-  cursor:none;
-  transform-style:preserve-3d;
-}
-.project-card::before{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg,rgba(79,143,255,0.06),rgba(139,92,246,0.04));
-  opacity:0;transition:opacity 0.4s;
-}
-.project-card:hover{
-  transform:translateY(-8px) scale(1.01);
-  border-color:rgba(79,143,255,0.3);
-  box-shadow:0 30px 60px rgba(0,0,0,0.5),0 0 0 1px rgba(79,143,255,0.1);
-}
-.project-card:hover::before{opacity:1}
-.project-card.featured{
-  grid-column:span 2;
-}
-.project-num{
-  font-family:'Space Mono',monospace;font-size:12px;
-  color:var(--blue);opacity:0.6;margin-bottom:20px;
-  letter-spacing:0.1em;
-}
-.project-icon{
-  width:52px;height:52px;border-radius:14px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:24px;margin-bottom:20px;
-  background:linear-gradient(135deg,rgba(79,143,255,0.15),rgba(139,92,246,0.1));
-  border:1px solid rgba(79,143,255,0.15);
-}
-.project-title{
-  font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;
-  color:var(--white);margin-bottom:12px;line-height:1.2;
-}
-.project-desc{font-size:14px;line-height:1.8;color:var(--muted);margin-bottom:24px}
-.project-bullets{list-style:none;margin-bottom:24px}
-.project-bullets li{
-  font-size:13px;color:var(--muted);padding:6px 0;
-  padding-left:16px;position:relative;line-height:1.6;
-}
-.project-bullets li::before{
-  content:'→';position:absolute;left:0;
-  color:var(--blue);font-size:11px;top:7px;
-}
-.project-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.tag{
-  font-family:'Space Mono',monospace;font-size:11px;
-  padding:5px 12px;border-radius:100px;
-  border:1px solid var(--border);color:var(--muted);
-  transition:all 0.2s;
-}
-.project-card:hover .tag{border-color:rgba(79,143,255,0.2);color:var(--text)}
-.project-link{
-  display:inline-flex;align-items:center;gap:8px;
-  font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;
-  color:var(--blue);text-decoration:none;
-  transition:gap 0.2s;
-}
-.project-link:hover{gap:12px}
-.project-link svg{width:14px;height:14px}
-
-/* SKILLS */
-#skills{background:var(--deep)}
-.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px}
-.skill-group{margin-bottom:40px}
-.skill-group-title{
-  font-family:'Space Mono',monospace;font-size:11px;
-  color:var(--blue);letter-spacing:0.15em;text-transform:uppercase;
-  margin-bottom:20px;
-}
-.skill-item{margin-bottom:20px}
-.skill-header{
-  display:flex;justify-content:space-between;
-  margin-bottom:8px;
-}
-.skill-name{
-  font-family:'Space Grotesk',sans-serif;font-size:14px;
-  font-weight:500;color:var(--white);
-}
-.skill-pct{
-  font-family:'Space Mono',monospace;font-size:12px;
-  color:var(--muted);
-}
-.skill-bar{
-  height:3px;background:var(--border);border-radius:100px;overflow:hidden;
-}
-.skill-fill{
-  height:100%;border-radius:100px;
-  background:linear-gradient(90deg,var(--blue),var(--violet));
-  width:0;transition:width 1.2s cubic-bezier(0.23,1,0.32,1);
-}
-.skills-hex{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
-}
-.hex-skill{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:14px;padding:16px 12px;
-  text-align:center;transition:all 0.3s;cursor:none;
-}
-.hex-skill:hover{
-  border-color:rgba(79,143,255,0.3);
-  background:rgba(79,143,255,0.05);
-  transform:translateY(-4px);
-}
-.hex-emoji{font-size:22px;display:block;margin-bottom:8px}
-.hex-name{
-  font-family:'Space Grotesk',sans-serif;font-size:12px;
-  font-weight:500;color:var(--text);
-}
-
-/* COURSES */
-.courses-grid{display:flex;flex-wrap:wrap;gap:12px;margin-top:0}
-.course-pill{
-  font-size:13px;font-family:'Space Grotesk',sans-serif;
-  padding:10px 18px;border-radius:100px;
-  border:1px solid var(--border);color:var(--muted);
-  background:var(--card);transition:all 0.3s;cursor:none;
-}
-.course-pill:hover{
-  border-color:var(--violet);color:var(--white);
-  background:rgba(139,92,246,0.08);
-}
-
-/* EXPERIENCE/ROLES */
-#roles{background:var(--black)}
-.roles-list{display:flex;flex-direction:column;gap:0}
-.role-item{
-  display:grid;grid-template-columns:200px 1fr;
-  gap:40px;padding:40px 0;
-  border-bottom:1px solid var(--border);
-  transition:all 0.3s;
-  position:relative;
-}
-.role-item::before{
-  content:'';position:absolute;left:0;top:0;bottom:0;width:0;
-  background:linear-gradient(to right,rgba(79,143,255,0.04),transparent);
-  transition:width 0.4s;
-}
-.role-item:hover::before{width:100%}
-.role-date{
-  font-family:'Space Mono',monospace;font-size:12px;
-  color:var(--muted);padding-top:4px;line-height:1.6;
-}
-.role-body{}
-.role-title{
-  font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;
-  color:var(--white);margin-bottom:4px;
-}
-.role-org{
-  font-size:14px;color:var(--blue);margin-bottom:12px;
-  font-family:'Space Grotesk',sans-serif;
-}
-.role-desc{font-size:14px;line-height:1.8;color:var(--muted)}
-
-/* CERTIFICATIONS */
-#certs{background:var(--deep)}
-.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
-.cert-card{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:16px;padding:28px;
-  display:flex;align-items:center;gap:20px;
-  transition:all 0.3s;cursor:none;
-}
-.cert-card:hover{
-  border-color:rgba(34,211,238,0.3);
-  background:rgba(34,211,238,0.03);
-  transform:translateX(4px);
-}
-.cert-icon{
-  width:48px;height:48px;border-radius:12px;flex-shrink:0;
-  background:linear-gradient(135deg,rgba(34,211,238,0.15),rgba(79,143,255,0.1));
-  border:1px solid rgba(34,211,238,0.15);
-  display:flex;align-items:center;justify-content:center;font-size:22px;
-}
-.cert-name{
-  font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;
-  color:var(--white);margin-bottom:4px;
-}
-.cert-type{font-size:12px;color:var(--muted);font-family:'Space Mono',monospace}
-
-/* CONTACT */
-#contact{background:var(--black)}
-.contact-inner{
-  max-width:700px;margin:0 auto;text-align:center;
-}
-.contact-tagline{
-  font-size:18px;line-height:1.8;color:var(--muted);margin-bottom:48px;
-}
-.contact-links{
-  display:flex;justify-content:center;flex-wrap:wrap;gap:16px;
-}
-.contact-link{
-  display:flex;align-items:center;gap:10px;
-  padding:16px 28px;border-radius:14px;
-  border:1px solid var(--border);
-  color:var(--text);text-decoration:none;
-  font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:500;
-  transition:all 0.3s;background:var(--card);
-  cursor:none;
-}
-.contact-link:hover{
-  border-color:var(--blue);color:var(--white);
-  background:rgba(79,143,255,0.07);
-  transform:translateY(-2px);
-  box-shadow:0 10px 30px rgba(79,143,255,0.15);
-}
-.contact-link svg{width:18px;height:18px;opacity:0.7}
-
-/* FOOTER */
-footer{
-  border-top:1px solid var(--border);
-  padding:32px 40px;
-  display:flex;align-items:center;justify-content:space-between;
-  background:var(--deep);
-}
-.footer-copy{
-  font-family:'Space Mono',monospace;font-size:12px;
-  color:var(--muted);
-}
-.footer-copy span{color:var(--blue)}
-.footer-made{
-  font-family:'Space Mono',monospace;font-size:12px;
-  color:var(--muted);
-}
-
-/* ANIMATIONS */
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(30px)}
-  to{opacity:1;transform:translateY(0)}
-}
-.reveal{opacity:0;transform:translateY(40px);transition:all 0.7s cubic-bezier(0.23,1,0.32,1)}
-.reveal.visible{opacity:1;transform:translateY(0)}
-.reveal-delay-1{transition-delay:0.1s}
-.reveal-delay-2{transition-delay:0.2s}
-.reveal-delay-3{transition-delay:0.3s}
-
-/* GRADIENT DIVIDERS */
-.grad-divider{
-  height:1px;
-  background:linear-gradient(90deg,transparent,rgba(79,143,255,0.3),rgba(139,92,246,0.3),transparent);
-  margin:0;
-}
-
-/* GLOW LINES */
-.glow-line{
-  height:1px;
-  background:linear-gradient(90deg,transparent,var(--blue),transparent);
-  margin-bottom:60px;opacity:0.3;
-}
-
-/* MOBILE */
-@media(max-width:768px){
-  nav{padding:16px 20px}
-  .nav-links{display:none}
-  section{padding:80px 20px}
-  .about-grid{grid-template-columns:1fr}
-  .stats-bar{grid-template-columns:1fr}
-  .stat-item{border-right:none;border-bottom:1px solid var(--border)}
-  .skills-layout{grid-template-columns:1fr}
-  .role-item{grid-template-columns:1fr;gap:12px}
-  .project-card.featured{grid-column:span 1}
-  footer{flex-direction:column;gap:12px;text-align:center}
-}
-
-/* PRELOADER */
-#preloader{
-  position:fixed;inset:0;z-index:9999;
-  background:var(--black);
-  display:flex;align-items:center;justify-content:center;
-  transition:opacity 0.6s ease,transform 0.6s ease;
-}
-#preloader.hidden{opacity:0;pointer-events:none}
-.loader-text{
-  font-family:'Space Mono',monospace;font-size:13px;
-  color:var(--blue);letter-spacing:0.3em;
-  animation:loaderPulse 1s ease infinite;
-}
-@keyframes loaderPulse{0%,100%{opacity:0.3}50%{opacity:1}}
-
-/* SPECIAL: glowing card shine effect */
-.shine-card{position:relative;overflow:hidden}
-.shine-card::after{
-  content:'';position:absolute;
-  top:-50%;left:-60%;
-  width:40%;height:200%;
-  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,0.04) 50%,transparent 60%);
-  transform:rotate(-10deg);transition:all 0s;
-}
-.shine-card:hover::after{
-  left:120%;transition:left 0.7s ease;
-}
-
-/* Dark theme and Times New Roman typography */
-:root{
-  --black:#080c14;
-  --deep:#0e1521;
-  --card:#131d2b;
-  --border:#263449;
-  --blue:#73a7ff;
-  --violet:#b09aff;
-  --cyan:#63d5ce;
-  --white:#f2f5fb;
-  --muted:#9aa8bb;
-  --text:#d5deeb;
-}
-html,body,body *{font-family:"Times New Roman",Times,serif!important}
-body{cursor:auto;background:var(--black);color:var(--text)}
-body::before{display:none}
-nav{padding:18px 6vw;background:rgba(8,12,20,.88);border-bottom-color:var(--border)}
-.nav-logo{color:var(--white)}
-.nav-links a{color:var(--muted)}
-.nav-dot{animation:none}
-#hero{min-height:88vh;align-items:flex-start;padding:150px 8vw 110px}
-.hero-bg{
-  background:
-    radial-gradient(ellipse 52% 58% at 82% 28%,rgba(79,143,255,.16),transparent 70%),
-    radial-gradient(ellipse 45% 45% at 68% 88%,rgba(34,211,238,.10),transparent 70%);
-}
-#canvas-bg{display:none}
-.hero-content{text-align:left;max-width:820px}
-.hero-eyebrow{color:var(--blue);background:rgba(79,143,255,.08);border-color:rgba(79,143,255,.24)}
-.hero-role{color:var(--muted)}
-.typewriter-wrap{color:var(--text)}
-.cursor-blink{display:none}
-.hero-desc{margin-left:0;color:var(--muted)}
-.hero-cta{justify-content:flex-start}
-.btn-primary{cursor:pointer;box-shadow:0 10px 24px rgba(49,94,232,.22)}
-.btn-primary::before{display:none}
-.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.05)}
-.btn-secondary{cursor:pointer}
-.btn-secondary:hover{background:rgba(115,167,255,.08)}
-.scroll-hint{left:8vw;transform:none;align-items:flex-start}
-.scroll-line{background:linear-gradient(to bottom,var(--blue),transparent);animation:none}
-section{padding:100px 6vw}
-.section-title{color:var(--white);margin-bottom:48px}
-.stats-bar{background:var(--card);border-color:var(--border);box-shadow:0 16px 40px rgba(0,0,0,.2)}
-.stat-item{border-color:var(--border)}
-.stat-item:hover{background:transparent}
-.stat-num{background:none;-webkit-text-fill-color:var(--blue);color:var(--blue)}
-#about,#skills,#certs{background:var(--deep)}
-.about-card,.project-card,.hex-skill,.cert-card,.course-pill,.contact-link{
-  background:var(--card);border-color:var(--border);box-shadow:0 12px 32px rgba(0,0,0,.16)
-}
-.about-card::before{display:none}
-.project-card{cursor:auto;transition:border-color .2s ease,box-shadow .2s ease}
-.project-card::before{display:none}
-.project-card:hover{transform:none;border-color:#526b91;box-shadow:0 18px 38px rgba(0,0,0,.28)}
-.project-card.featured{grid-column:span 1}
-.project-title{color:var(--white)}
-.project-desc,.project-bullets li{color:var(--muted)}
-.project-tags{margin-bottom:24px}
-.tag{color:var(--muted);background:#0d1521}
-.project-card:hover .tag{border-color:var(--border);color:var(--muted)}
-.project-link{color:var(--blue);transition:color .2s ease}
-.project-link:hover{gap:8px;color:#a8c8ff}
-.hex-skill,.course-pill,.cert-card,.contact-link{cursor:auto;transition:border-color .2s ease,background .2s ease}
-.hex-skill:hover,.course-pill:hover,.cert-card:hover,.contact-link:hover{
-  transform:none;box-shadow:none;background:#182538;border-color:#526b91;color:var(--white)
-}
-.role-item::before{display:none}
-.role-item:hover::before{width:0}
-.role-title,.cert-name,.skill-name{color:var(--white)}
-.contact-link:hover{transform:none}
-footer{background:var(--deep);border-color:var(--border)}
-.reveal,.reveal.visible{opacity:1;transform:none;transition:none}
-.shine-card::after{display:none}
-#preloader,#cursor,#cursor-ring{display:none}
-@media(max-width:768px){
-  #hero{min-height:unset;padding:130px 24px 100px}
-  nav{padding:16px 24px}
-  .nav-links{display:flex;gap:12px;max-width:calc(100% - 78px);overflow-x:auto;scrollbar-width:none}
-  .nav-links::-webkit-scrollbar{display:none}
-  .nav-links a{font-size:11px;white-space:nowrap}
-  section{padding:76px 24px}
-  .scroll-hint{left:24px}
-  .projects-grid{grid-template-columns:1fr}
-  .stats-bar{grid-template-columns:1fr}
-  .stat-item{border-right:none;border-bottom:1px solid var(--border)}
-  .stat-item:last-child{border-bottom:none}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a0e">
+  <title>Karthik Goud — Beyond the Code</title>
+  <meta name="description" content="Explore G Karthik Goud’s work in computer vision, applied machine learning and full-stack engineering at IIT Tirupati.">
+  <link rel="canonical" href="https://portfolio-iota-woad-65.vercel.app/">
+  <meta property="og:url" content="https://portfolio-iota-woad-65.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GKG.dev">
+  <meta property="og:title" content="Karthik Goud — Beyond the Code">
+  <meta property="og:description" content="Six projects across AI, computer vision and software engineering. Built by a Computer Science student at IIT Tirupati.">
+  <meta property="og:image" content="https://portfolio-iota-woad-65.vercel.app/assets/social-preview.jpg">
+  <meta property="og:image:alt" content="G Karthik Goud’s portfolio with a folded metallic sculpture.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://portfolio-iota-woad-65.vercel.app/assets/social-preview.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" as="font" href="assets/fonts/geist-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/site.css">
+  <link rel="stylesheet" href="styles/sections.css">
+  <link rel="stylesheet" href="styles/fold.css">
+  <script type="module" src="scripts/site.js"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"G Karthik Goud","alternateName":"GKG.dev","jobTitle":"Computer Science and Engineering student","affiliation":{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Tirupati"},"email":"mailto:cs24b011@iittp.ac.in","sameAs":["https://github.com/karthikgoud24","https://linkedin.com/in/karthikgoud24","https://leetcode.com/u/_karthikgoud_24/"],"knowsAbout":["Computer vision","Machine learning","Full-stack development","Software engineering"]}
+  </script>
 </head>
 <body>
-
-<!-- NAV -->
-<nav id="navbar">
-  <div class="nav-logo">GKG.dev</div>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#roles">Experience</a></li>
-    <li><a href="#achievements">Achievements</a></li>
-    <li><a href="#contact"><span class="nav-dot"></span>Available</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-content">
-    <div class="hero-eyebrow">
-      <span style="width:6px;height:6px;background:var(--blue);border-radius:50%;display:inline-block"></span>
-      IIT Tirupati · CSE · Batch 2024–28
-    </div>
-    <h1 class="hero-name">G <span>Karthik</span> Goud</h1>
-    <div class="hero-role">Computer Science Engineer</div>
-    <div class="typewriter-wrap">I build <span id="typewriter">thoughtful digital products</span></div>
-    <p class="hero-desc">
-      I build practical software across AI, computer vision, full-stack development, and energy analytics—from public-safety tools to interactive landscape design.
-    </p>
-    <div class="hero-cta">
-      <a href="#projects" class="btn-primary"><span>View My Work →</span></a>
-      <a href="mailto:cs24b011@iittp.ac.in" class="btn-secondary">cs24b011@iittp.ac.in</a>
-    </div>
-  </div>
-  <div class="scroll-hint">
-    <span>SCROLL</span>
-    <div class="scroll-line"></div>
-  </div>
-</section>
-
-<!-- STATS -->
-<div class="container" style="padding:0 40px">
-  <div class="stats-bar reveal">
-    <div class="stat-item">
-      <span class="stat-num">7.78</span>
-      <span class="stat-label">CGPA at IIT Tirupati</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-num">3+</span>
-      <span class="stat-label">Full-Stack Projects</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-num">97.8%</span>
-      <span class="stat-label">Senior Secondary Score</span>
-    </div>
-  </div>
-</div>
-
-<div class="grad-divider"></div>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="container">
-    <span class="section-label reveal">01 — About</span>
-    <div class="about-grid">
-      <div class="about-text reveal">
-        <h2 class="section-title">Engineered to <em>build</em> things that matter</h2>
-        <p>I'm a <strong>Computer Science sophomore at IIT Tirupati</strong>, one of India's premier engineering institutions. I don't just learn concepts — I build systems that apply them at scale.</p>
-        <p>My projects range from computer-vision public-safety tools and energy profiling to AI-assisted landscape design. I work across frontend, backend, and applied machine learning, with a focus on useful systems and clear interfaces.</p>
-        <p>Outside coding, I contribute to student clubs, institute councils, and event management at IIT Tirupati.</p>
+  <canvas id="world" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="shell header-row">
+      <a class="brand" href="#hero" aria-label="Karthik Goud home"><img src="assets/mark.svg" width="31" height="31" alt="">Karthik Goud<span class="brand-period">.</span></a>
+      <nav aria-label="Primary" class="desktop-nav">
+        <a href="#projects">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="Karthik-Goud-Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="shortcut" data-open-command hidden aria-label="Open command menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#command"></use></svg><kbd>K</kbd></button>
+        <a class="contact-nav" href="#contact"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mail"></use></svg> Contact <span aria-hidden="true">↗</span></a>
+        <details class="mobile-menu"><summary aria-label="Navigation menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#menu"></use></svg></summary>
+          <nav aria-label="Mobile"><a href="#hero">Overview</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">Journey</a><a href="#education">Education</a><a href="#achievements">Achievements</a><a href="Karthik-Goud-Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a><a href="#contact">Contact</a></nav>
+        </details>
       </div>
-      <div class="reveal reveal-delay-2">
-        <div class="about-card shine-card">
-          <div class="about-card-title">Education Timeline</div>
-          <div class="edu-item">
-            <div class="edu-deg">B.Tech. — Computer Science Engineering</div>
-            <div class="edu-inst">Indian Institute of Technology, Tirupati</div>
-            <div class="edu-meta">
-              <span class="edu-score">CGPA: 7.78</span>
-              <span class="edu-year">2024 – 2028</span>
-            </div>
-          </div>
-          <div class="edu-item">
-            <div class="edu-deg">Senior Secondary (12th)</div>
-            <div class="edu-inst">TSBIE, Hyderabad</div>
-            <div class="edu-meta">
-              <span class="edu-score">97.8%</span>
-              <span class="edu-year">2024</span>
-            </div>
-          </div>
-          <div class="edu-item">
-            <div class="edu-deg">Secondary (10th)</div>
-            <div class="edu-inst">SSC Board, Telangana</div>
-            <div class="edu-meta">
-              <span class="edu-score">GPA: 9.7</span>
-              <span class="edu-year">2022</span>
-            </div>
+    </div>
+    <div class="reading-progress" aria-hidden="true"></div>
+  </header>
+  <main id="main">
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow hero-kicker"><span class="tick"></span>Beyond the Code</p>
+          <h1 id="hero-title"><span>Karthik</span> <span class="surname">Goud<span>.</span></span></h1>
+          <p class="identity">Software engineer &amp; creative technologist</p>
+          <p class="intro">I study Computer Science at IIT Tirupati and build across applied AI, computer vision, and full-stack engineering.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
+            <a class="button secondary" href="#about">About me <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="grad-divider"></div>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="container">
-    <span class="section-label reveal">02 — Projects</span>
-    <h2 class="section-title reveal">Things I've <em>built</em></h2>
-    <div class="projects-grid">
-
-      <div class="project-card featured shine-card reveal">
-        <div class="project-num">01 / Oct–Nov 2025</div>
-        <div class="project-icon">🌿</div>
-        <div class="project-title">NeoGarden Enhanced</div>
-        <p class="project-desc">AI-assisted landscape designer with a modular full-stack architecture for interactive garden planning.</p>
-        <ul class="project-bullets">
-          <li>Built a grid canvas for real-time plant placement, deletion, and layout updates</li>
-          <li>Implemented rule-based AI for automated plant arrangement</li>
-          <li>Separated UI rendering, business logic, and backend services</li>
-          <li>Created Node.js and Express APIs for plant data and AI layout requests</li>
-        </ul>
-        <div class="project-tags">
-          <span class="tag">Node.js</span><span class="tag">Express.js</span>
-          <span class="tag">JavaScript</span><span class="tag">REST APIs</span>
-        </div>
-        <a href="https://neo-garden-enhanced-ue33-rkqzr7g1o.vercel.app/" class="project-link" target="_blank" rel="noopener noreferrer">
-          Visit live site
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-        </a>
-      </div>
-
-      <div class="project-card shine-card reveal">
-        <div class="project-num">02 / Jun–Jul 2026</div>
-        <div class="project-icon">🛡️</div>
-        <div class="project-title">SentinelAI</div>
-        <p class="project-desc">AI-powered public-safety platform combining counterfeit-currency detection and suspicious-message analysis.</p>
-        <ul class="project-bullets">
-          <li>Built an EfficientNetB3 currency detector reporting 92%+ accuracy, using OpenCV preprocessing, augmentation, and Kalman-filter tracking over WebSockets</li>
-          <li>Developed a 19-category scam rules engine with TF-IDF and logistic regression, explainable risk scores, and entity extraction</li>
-          <li>Created a FastAPI backend and React/TypeScript dashboard, deployed with Docker</li>
-        </ul>
-        <div class="project-tags">
-          <span class="tag">Python</span><span class="tag">TensorFlow</span>
-          <span class="tag">OpenCV</span><span class="tag">FastAPI</span>
-          <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">SQLite</span>
-          <span class="tag">scikit-learn</span><span class="tag">TF-IDF</span><span class="tag">Docker</span>
-        </div>
-        <a href="https://sentinelai-frontend-nu.vercel.app/" class="project-link" target="_blank" rel="noopener noreferrer">
-          Visit live site
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-        </a>
-        <a href="https://github.com/karthikgoud24/SentinelAI" class="project-link" target="_blank" rel="noopener noreferrer">View source ↗</a>
-      </div>
-
-      <div class="project-card shine-card reveal reveal-delay-1">
-        <div class="project-num">03 / Feb–Mar 2026</div>
-        <div class="project-icon">⚡</div>
-        <div class="project-title">EnergyMap</div>
-        <p class="project-desc">A full-stack framework for profiling and visualizing module-level energy consumption in Python applications.</p>
-        <ul class="project-bullets">
-          <li>Combined execution tracing with hardware energy measurements to attribute usage across modules and dependencies</li>
-          <li>Built interactive React-based hierarchical energy maps and API-driven energy aggregation</li>
-          <li>Enabled automated, test-driven profiling and visualization without modifying application code</li>
-        </ul>
-        <div class="project-tags">
-          <span class="tag">Python</span><span class="tag">FastAPI</span>
-          <span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">REST APIs</span>
-          <span class="tag">Uvicorn</span>
-        </div>
-        <a href="https://github.com/karthikgoud24/EnergyMap" class="project-link" target="_blank" rel="noopener noreferrer">
-          View on GitHub
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-        </a>
-      </div>
-
-      <div class="project-card shine-card reveal reveal-delay-1">
-        <div class="project-num">04</div>
-        <div class="project-icon">📄</div>
-        <div class="project-title">DocuMerge</div>
-        <p class="project-desc">A streamlined document utility for collecting, converting, and combining files in a single web experience.</p>
-        <ul class="project-bullets">
-          <li>Brings common document workflows together in one place</li>
-          <li>Designed to make file preparation quick and straightforward</li>
-        </ul>
-        <div class="project-tags">
-          <span class="tag">Document tools</span><span class="tag">File conversion</span>
-          <span class="tag">Web app</span>
-        </div>
-        <a href="https://documerge.onrender.com/" class="project-link" target="_blank" rel="noopener noreferrer">
-          Visit live site
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-        </a>
-      </div>
-
-      <div class="project-card shine-card reveal reveal-delay-1">
-        <div class="project-num">05</div>
-        <div class="project-icon">💧</div>
-        <div class="project-title">Aqua Insights</div>
-        <p class="project-desc">Water Quality Analysis & Visualization App with a modern animated UI and an ML model for potability prediction.</p>
-        <ul class="project-bullets">
-          <li>ML model to predict water potability using Scikit-learn</li>
-          <li>Exploratory data analysis on real water quality datasets</li>
-          <li>Dynamic graphical visualizations with Matplotlib</li>
-        </ul>
-        <div class="project-tags">
-          <span class="tag">Python</span><span class="tag">Pandas</span>
-          <span class="tag">Scikit-learn</span><span class="tag">NumPy</span>
-        </div>
-        <a href="https://github.com/karthikgoud24" class="project-link" target="_blank">
-          View on GitHub
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-        </a>
-      </div>
-
-      <div class="project-card shine-card reveal reveal-delay-2">
-        <div class="project-num">06</div>
-        <div class="project-icon">🏦</div>
-        <div class="project-title">Banking System</div>
-        <p class="project-desc">Desktop banking application built with Java Swing implementing core banking functionalities with role-based access control.</p>
-        <ul class="project-bullets">
-          <li>Secure login authentication for Admin and Users</li>
-          <li>Full transaction management: deposit, withdraw, transfer</li>
-          <li>Loan/credit approval workflow simulation</li>
-        </ul>
-        <div class="project-tags">
-          <span class="tag">Java</span><span class="tag">Swing</span>
-          <span class="tag">OOP</span><span class="tag">RBAC</span>
-        </div>
-        <a href="https://github.com/karthikgoud24" class="project-link" target="_blank">
-          View on GitHub
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-        </a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<div class="grad-divider"></div>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="container">
-    <span class="section-label reveal">03 — Skills</span>
-    <h2 class="section-title reveal">My <em>toolkit</em></h2>
-    <div class="skills-layout">
-      <div class="reveal">
-        <div class="skill-group">
-          <div class="skill-group-title">Programming Languages</div>
-          <div class="courses-grid">
-            <span class="course-pill">C</span><span class="course-pill">C++</span>
-            <span class="course-pill">Python</span><span class="course-pill">Java (Basic)</span>
-            <span class="course-pill">JavaScript</span><span class="course-pill">TypeScript</span>
-            <span class="course-pill">SQL</span>
+        <figure class="fold-figure" aria-labelledby="fold-caption">
+          <div class="stage" id="stage">
+            <img class="fold-poster" src="assets/core/fold.webp" width="684" height="567" alt="Thin silver and copper ribbons twisting around an open center.">
+            <span class="registration nw" aria-hidden="true">+</span><span class="registration se" aria-hidden="true">+</span>
+            <div class="orbit-input" tabindex="0" role="group" aria-label="Rotate the sculpture by dragging or using the left and right arrow keys. Home resets the view." hidden></div>
           </div>
+          <figcaption id="fold-caption"><span class="figure-number">Fig. 01</span><i></i> Recursive fold <button id="model-toggle" type="button" aria-label="Pause sculpture motion" hidden>Ⅱ</button></figcaption>
+          <small id="load-progress" hidden></small>
+        </figure>
+      </div>
+      <div class="hero-status shell"><div class="status-row">
+        <span class="available"><i></i> Open to opportunities</span>
+        <span class="location">Tirupati, India</span>
+        <a class="scroll-cue" href="#about"><span aria-hidden="true">↓</span> Scroll to explore</a>
+      </div></div>
+    </section>
+    <section id="about" class="shell section journey" aria-labelledby="about-title">
+      <p class="eyebrow"><span class="tick"></span>About me</p>
+      <div class="journey-grid">
+        <div class="about-text"><h2 id="about-title">My engineering<br><em>journey</em><span>.</span></h2>
+          <p>I’m Karthik, a Computer Science student at the Indian Institute of Technology Tirupati, in the 2024–28 B.Tech cohort.</p>
+          <p>I like working on problems I can see and measure. That has taken me from tracking banknotes in a camera feed to tracing the energy a Python module consumes. Across 3+ full-stack projects, I’ve worked on both the software underneath and the interface people use.</p>
+          <p>Outside coding, I help run student clubs, institute councils, and campus events.</p>
         </div>
-        <div class="skill-group">
-          <div class="skill-group-title">CS Fundamentals</div>
-          <div class="courses-grid">
-            <span class="course-pill">Data Structures</span><span class="course-pill">Algorithms</span>
-            <span class="course-pill">Complexity Analysis</span><span class="course-pill">OOP</span>
-            <span class="course-pill">Software Engineering</span><span class="course-pill">Problem Solving</span>
-            <span class="course-pill">Algorithm Design</span>
+
+      </div>
+    </section>
+    <section id="projects" class="section work shell" aria-labelledby="projects-title">
+      <div class="section-head">
+        <div><p class="eyebrow"><span class="tick"></span>Project archive</p><h2 id="projects-title">Selected <em>work</em><span>.</span></h2></div>
+        <div class="filters" hidden role="group" aria-label="Filter projects">
+          <button data-filter="all" aria-pressed="true">All <span>6</span></button><button data-filter="ai" aria-pressed="false">AI / ML</button><button data-filter="software" aria-pressed="false">Software</button>
+        </div>
+      </div>
+      <p id="project-status" class="sr-only" role="status"></p>
+      <div class="project-grid">
+        <article id="sentinel" class="project sentinel" data-project="ai software" aria-labelledby="sentinel-title">
+          <div class="project-art browser-art"><img src="assets/projects/sentinel-ui.webp" srcset="assets/projects/sentinel-ui-600.webp 600w, assets/projects/sentinel-ui.webp 1200w" sizes="(max-width: 600px) 90vw, 44vw" alt="SentinelAI’s live threat intelligence dashboard." width="1200" height="600" loading="lazy" decoding="async"><span class="image-tag"><i></i>Computer vision</span></div>
+          <div class="project-body">
+            <p class="date">Jun–Jul 2026</p><h3 id="sentinel-title">SentinelAI</h3>
+            <p class="project-intro">Detecting counterfeit currency and suspicious messages in one public-safety platform.</p>
+            <details class="case"><summary>Case study <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#plus"></use></svg></summary>
+              <div class="case-inner"><h4>The problem</h4><p>Two kinds of fraud call for different evidence. A camera frame can reveal a counterfeit note, while a message needs analysis of its language and the entities it mentions.</p><h4>Implementation</h4><ul><li>Built an EfficientNetB3 currency detector reporting 92%+ accuracy, using OpenCV preprocessing, augmentation, and Kalman-filter tracking over WebSockets</li><li>Developed a 19-category scam rules engine with TF-IDF and logistic regression, explainable risk scores, and entity extraction</li><li>Created a FastAPI backend and React/TypeScript dashboard, deployed with Docker</li></ul>
+              <h4>Technology</h4><p>Python · TensorFlow · OpenCV · FastAPI · React · TypeScript · SQLite · scikit-learn · TF-IDF · Docker</p>
+              <p class="concept-note">Application screenshot from SentinelAI.</p></div></details>
+            <div class="project-links"><a href="https://sentinelai-frontend-nu.vercel.app/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg>Live demo</a><a href="https://github.com/karthikgoud24/SentinelAI" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"></use></svg>Repository</a></div>
           </div>
-        </div>
-      </div>
-      <div class="reveal reveal-delay-1">
-        <div class="skill-group">
-          <div class="skill-group-title">Web & Backend</div>
-          <div class="courses-grid">
-            <span class="course-pill">HTML</span><span class="course-pill">CSS</span>
-            <span class="course-pill">React</span><span class="course-pill">Next.js</span>
-            <span class="course-pill">Node.js</span><span class="course-pill">Express.js</span>
-            <span class="course-pill">FastAPI</span><span class="course-pill">REST APIs</span>
-            <span class="course-pill">WebSocket</span><span class="course-pill">HTTP</span>
+        </article>
+        <article id="garden" class="project garden" data-project="ai software" aria-labelledby="garden-title">
+          <div class="project-art browser-art"><img src="assets/projects/garden-ui.webp" srcset="assets/projects/garden-ui-600.webp 600w, assets/projects/garden-ui.webp 1200w" sizes="(max-width: 600px) 90vw, 44vw" alt="NeoGarden’s design canvas and plant arrangement controls." width="1200" height="600" loading="lazy" decoding="async"><span class="image-tag"><i></i>Landscape design</span></div>
+          <div class="project-body">
+            <p class="date">Oct–Nov 2025</p><h3 id="garden-title">NeoGarden Enhanced</h3>
+            <p class="project-intro">A grid-based landscape designer for arranging plants by hand or with rule-based AI.</p>
+            <details class="case"><summary>Case study <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#plus"></use></svg></summary>
+              <div class="case-inner"><h4>The problem</h4><p>Garden layouts change as plants move. Our five-person team built a planner that keeps the canvas in sync and proposes arrangements using planting rules.</p><h4>Implementation</h4><ul><li>Built a grid canvas for real-time plant placement, deletion, and layout updates</li><li>Implemented rule-based AI for automated plant arrangement</li><li>Separated UI rendering, business logic, and backend services</li><li>Created Node.js and Express APIs for plant data and AI layout requests</li></ul>
+              <h4>Technology</h4><p>Node.js · Express.js · JavaScript · REST APIs</p>
+              <p class="concept-note">Application screenshot from NeoGarden Enhanced.</p></div></details>
+            <div class="project-links"><a href="https://neo-garden-enhanced-ue33.vercel.app/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg>Live demo</a><a href="https://github.com/karthikgoud24/NeoGarden-Enhanced" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"></use></svg>Repository</a></div>
           </div>
-        </div>
-        <div class="skill-group">
-          <div class="skill-group-title">Databases & Tools</div>
-          <div class="courses-grid">
-            <span class="course-pill">MySQL</span><span class="course-pill">PostgreSQL</span>
-            <span class="course-pill">SQLite</span><span class="course-pill">Supabase</span>
-            <span class="course-pill">Relational Databases</span>
-            <span class="course-pill">Git & GitHub</span><span class="course-pill">Docker</span>
-            <span class="course-pill">Linux</span><span class="course-pill">Vercel</span>
-            <span class="course-pill">VS Code</span><span class="course-pill">Windows</span>
-            <span class="course-pill">TensorFlow</span>
-            <span class="course-pill">OpenCV</span><span class="course-pill">scikit-learn</span>
-            <span class="course-pill">Three.js</span>
+        </article>
+        <article id="energy" class="project energy" data-project="software" aria-labelledby="energy-title">
+          <div class="project-art"><img src="assets/projects/energy.webp" srcset="assets/projects/energy-600.webp 600w, assets/projects/energy.webp 1200w" sizes="(max-width: 600px) 90vw, 44vw" alt="A gold energy module feeding a branching network of smaller components." width="1200" height="600" loading="lazy" decoding="async"><span class="image-tag"><i></i>Developer tools</span></div>
+          <div class="project-body">
+            <p class="date">Feb–Mar 2026</p><h3 id="energy-title">EnergyMap</h3>
+            <p class="project-intro">Tracing energy use from a running Python application down to its modules and dependencies.</p>
+            <details class="case"><summary>Case study <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#plus"></use></svg></summary>
+              <div class="case-inner"><h4>The problem</h4><p>A total energy reading can hide an expensive dependency. EnergyMap connects hardware measurements with execution traces to show where energy goes.</p><h4>Implementation</h4><ul><li>Combined execution tracing with hardware energy measurements to attribute usage across modules and dependencies</li><li>Built interactive React-based hierarchical energy maps and API-driven energy aggregation</li><li>Enabled automated, test-driven profiling and visualization without modifying application code</li></ul>
+              <h4>Technology</h4><p>Python · FastAPI · React · JavaScript · REST APIs · Uvicorn</p>
+              <p class="concept-note">Concept illustration of EnergyMap.</p></div></details>
+            <div class="project-links"><a href="https://github.com/karthikgoud24/EnergyMap" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"></use></svg>Repository</a></div>
           </div>
-        </div>
-        <div class="skill-group">
-          <div class="skill-group-title">AI, ML & Engineering</div>
-          <div class="courses-grid">
-            <span class="course-pill">Deep Learning</span><span class="course-pill">Computer Vision</span>
-            <span class="course-pill">Object Detection</span><span class="course-pill">Multi-object Tracking</span>
-            <span class="course-pill">Image Processing</span><span class="course-pill">Debugging</span>
-            <span class="course-pill">Code Documentation</span><span class="course-pill">Performance Optimization</span>
+        </article>
+        <article id="documents" class="project documents" data-project="software" aria-labelledby="documents-title">
+          <div class="project-art browser-art"><img src="assets/projects/documents-ui.webp" srcset="assets/projects/documents-ui-600.webp 600w, assets/projects/documents-ui.webp 1200w" sizes="(max-width: 600px) 90vw, 44vw" alt="DocuMerge’s live file collection and PDF conversion workspace." width="1200" height="600" loading="lazy" decoding="async"><span class="image-tag"><i></i>Document tooling</span></div>
+          <div class="project-body">
+            <h3 id="documents-title">DocuMerge</h3>
+            <p class="project-intro">One workspace for collecting, converting, and combining documents.</p>
+            <details class="case"><summary>Case study <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#plus"></use></svg></summary>
+              <div class="case-inner"><h4>The problem</h4><p>Preparing files can mean switching between separate tools. DocuMerge brings file collection, conversion, and merging into one web workflow.</p><h4>Implementation</h4><ul><li>Accepts PDF, image, and DOCX uploads and validates them before processing</li><li>Converts files and merges them in the selected order, with job status and output download</li></ul>
+              <h4>Technology</h4><p>React · Vite · FastAPI · Python · Docker</p>
+              <p class="concept-note">Application screenshot from DocuMerge.</p></div></details>
+            <div class="project-links"><a href="https://documerge.onrender.com/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg>Live demo</a><a href="https://github.com/karthikgoud24/DocuMerge" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"></use></svg>Repository</a></div>
           </div>
-        </div>
-        <div class="skill-group">
-          <div class="skill-group-title">Selected Coursework</div>
-          <div class="courses-grid">
-            <span class="course-pill">DSA & Algorithms</span><span class="course-pill">AI/ML & Data Science</span>
-            <span class="course-pill">Artificial Intelligence</span><span class="course-pill">Discrete Mathematics</span>
-            <span class="course-pill">Computer Architecture</span><span class="course-pill">OOP (Java)</span>
-            <span class="course-pill">Software Engineering</span><span class="course-pill">Digital Logic Design</span>
-            <span class="course-pill">Theory of Computation</span><span class="course-pill">Operating Systems</span>
-            <span class="course-pill">Computer Networks</span>
+        </article>
+        <article id="aqua" class="project aqua" data-project="ai" aria-labelledby="aqua-title">
+          <div class="project-art"><img src="assets/projects/aqua.webp" srcset="assets/projects/aqua-600.webp 600w, assets/projects/aqua.webp 1200w" sizes="(max-width: 600px) 90vw, 44vw" alt="A sapphire droplet above translucent water ripples." width="1200" height="600" loading="lazy" decoding="async"><span class="image-tag"><i></i>Applied ML</span></div>
+          <div class="project-body">
+            <h3 id="aqua-title">Aqua Insights</h3>
+            <p class="project-intro">Exploring water quality and predicting potability from measured water characteristics.</p>
+            <details class="case"><summary>Case study <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#plus"></use></svg></summary>
+              <div class="case-inner"><h4>The problem</h4><p>Water quality datasets contain measurements that are hard to interpret in isolation. Aqua Insights brings exploratory analysis, plots, and a potability model into an animated interface.</p><h4>Implementation</h4><ul><li>ML model to predict water potability using Scikit-learn</li><li>Exploratory data analysis on real water quality datasets</li><li>Dynamic graphical visualizations with Matplotlib</li></ul>
+              <h4>Technology</h4><p>Python · Pandas · Scikit-learn · NumPy</p>
+              <figure class="case-capture"><img src="assets/projects/aqua-photo-analysis.webp" width="390" height="880" loading="lazy" decoding="async" alt="Aqua Insights photo analysis results with detected impurities, turbidity guidance and a re-run analysis control."><figcaption>Photo analysis in the Aqua Insights app. The cover is a concept illustration.</figcaption></figure></div></details>
+            <div class="project-links"><a href="https://github.com/karthikgoud24/Aqua-Insights" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"></use></svg>Repository</a></div>
           </div>
-        </div>
+        </article>
+        <article id="bank" class="project bank" data-project="software" aria-labelledby="bank-title">
+          <div class="project-art"><img src="assets/projects/bank.webp" srcset="assets/projects/bank-600.webp 600w, assets/projects/bank.webp 1200w" sizes="(max-width: 600px) 90vw, 44vw" alt="A brass transaction mechanism linking two bank buildings." width="1200" height="600" loading="lazy" decoding="async"><span class="image-tag"><i></i>Desktop software</span></div>
+          <div class="project-body">
+            <h3 id="bank-title">Banking System</h3>
+            <p class="project-intro">A Java desktop application for transactions, account access, and lending workflows.</p>
+            <details class="case"><summary>Case study <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#plus"></use></svg></summary>
+              <div class="case-inner"><h4>The problem</h4><p>Bank staff and account holders need different controls. This desktop simulation uses role-based access to separate their banking workflows.</p><h4>Implementation</h4><ul><li>Secure login authentication for Admin and Users</li><li>Full transaction management: deposit, withdraw, transfer</li><li>Loan/credit approval workflow simulation</li></ul>
+              <h4>Technology</h4><p>Java · Swing · OOP · RBAC</p>
+              <p class="concept-note">Concept illustration of Banking System.</p></div></details>
+            <div class="project-links"><a href="https://github.com/karthikgoud24/BankingSystem-Project" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"></use></svg>Repository</a></div>
+          </div>
+        </article>
       </div>
-    </div>
-  </div>
-</section>
-
-<div class="grad-divider"></div>
-
-<!-- ROLES -->
-<section id="roles">
-  <div class="container">
-    <span class="section-label reveal">04 — Experience</span>
-    <h2 class="section-title reveal">Leadership & <em>community</em></h2>
-    <div class="roles-list">
-
-      <div class="role-item reveal">
-        <div class="role-date">Present</div>
-        <div class="role-body">
-          <div class="role-title">Coordinator</div>
-          <div class="role-org">Tirutsava Event Management · IIT Tirupati</div>
+    </section>
+    <section id="skills" class="section stack-section" aria-labelledby="stack-title"><div class="shell">
+      <div class="section-head"><div><p class="eyebrow"><span class="tick"></span>Engineering toolkit</p><h2 id="stack-title">Technical <em>toolkit</em><span>.</span></h2></div>
+      <p class="section-aside">Explore the tools behind the projects.</p></div>
+      <div class="stack-explorer"><div class="stack-rail" hidden role="group" aria-label="Skill categories"></div><div class="stack-panels">
+      <details class="skill-group" data-icon="code" open>
+        <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#code"></use></svg><span>Languages</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chevron"></use></svg></summary>
+        <div class="skill-content"><p class="cluster-name" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#code"></use></svg> Languages</p><ul class="skill-nodes">
+          <li><strong>Python</strong><p>Powers the currency detector in SentinelAI, energy profiling in EnergyMap, and water quality analysis in Aqua Insights.</p></li>
+          <li><strong>C</strong><p>A systems programming language in my toolkit.</p></li>
+          <li><strong>C++</strong><p>A programming language in my algorithm and problem-solving toolkit.</p></li>
+          <li><strong>Java (Basic)</strong><p>I used Java and Swing to build the desktop Banking System.</p></li>
+          <li><strong>JavaScript</strong><p>Runs the NeoGarden planning interface and its Node.js services.</p></li>
+          <li><strong>TypeScript</strong><p>Types the React dashboard in SentinelAI.</p></li>
+          <li><strong>SQL</strong><p>A query language for working with relational data.</p></li>
+        </ul></div></details>
+      <details class="skill-group" data-icon="network" >
+        <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#network"></use></svg><span>AI &amp; machine learning</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chevron"></use></svg></summary>
+        <div class="skill-content"><p class="cluster-name" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#network"></use></svg> AI &amp; machine learning</p><ul class="skill-nodes">
+          <li><strong>TensorFlow</strong><p>Runs SentinelAI’s EfficientNetB3 counterfeit-currency detector.</p></li>
+          <li><strong>scikit-learn</strong><p>Used for suspicious-message analysis in SentinelAI and potability prediction in Aqua Insights.</p></li>
+          <li><strong>Deep Learning</strong><p>SentinelAI applies a trained image classifier to currency frames.</p></li>
+          <li><strong>Pandas</strong><p>Used in Aqua Insights to explore water quality datasets.</p></li>
+          <li><strong>NumPy</strong><p>Part of the numerical computing stack for Aqua Insights.</p></li>
+          <li><strong>Matplotlib</strong><p>Creates dynamic water quality plots in Aqua Insights.</p></li>
+          <li><strong>TF-IDF</strong><p>Transforms suspicious messages into features for SentinelAI’s logistic regression model.</p></li>
+        </ul></div></details>
+      <details class="skill-group" data-icon="scan" >
+        <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#scan"></use></svg><span>Computer vision</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chevron"></use></svg></summary>
+        <div class="skill-content"><p class="cluster-name" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#scan"></use></svg> Computer vision</p><ul class="skill-nodes">
+          <li><strong>OpenCV</strong><p>Preprocesses images for SentinelAI’s banknote classifier.</p></li>
+          <li><strong>Computer Vision</strong><p>The visual detection component of SentinelAI analyses camera frames.</p></li>
+          <li><strong>Object Detection</strong><p>Identifies objects within an image or video frame.</p></li>
+          <li><strong>Multi-object Tracking</strong><p>Associates detections across frames. SentinelAI uses Kalman-filter tracking.</p></li>
+          <li><strong>Image Processing</strong><p>Preprocessing and augmentation prepare currency images for the SentinelAI model.</p></li>
+        </ul></div></details>
+      <details class="skill-group" data-icon="web" >
+        <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#web"></use></svg><span>Frontend</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chevron"></use></svg></summary>
+        <div class="skill-content"><p class="cluster-name" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#web"></use></svg> Frontend</p><ul class="skill-nodes">
+          <li><strong>React</strong><p>Presents SentinelAI’s detection dashboard and EnergyMap’s interactive energy hierarchies.</p></li>
+          <li><strong>HTML</strong><p>Gives web interfaces their document structure.</p></li>
+          <li><strong>CSS</strong><p>Controls layout, responsive styles, and motion in web interfaces.</p></li>
+          <li><strong>Next.js</strong><p>A React framework in my web development toolkit.</p></li>
+          <li><strong>Three.js</strong><p>A library for rendering and interacting with three-dimensional scenes in a browser.</p></li>
+        </ul></div></details>
+      <details class="skill-group" data-icon="server" >
+        <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#server"></use></svg><span>Backend</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chevron"></use></svg></summary>
+        <div class="skill-content"><p class="cluster-name" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#server"></use></svg> Backend</p><ul class="skill-nodes">
+          <li><strong>FastAPI</strong><p>Serves the SentinelAI platform and EnergyMap’s profiling API.</p></li>
+          <li><strong>Node.js</strong><p>Runs NeoGarden Enhanced’s plant-data and layout services.</p></li>
+          <li><strong>Express.js</strong><p>Routes plant-data and AI layout requests in NeoGarden Enhanced.</p></li>
+          <li><strong>REST APIs</strong><p>Connect NeoGarden’s planner and EnergyMap’s visualization to their backend services.</p></li>
+          <li><strong>WebSocket</strong><p>Streams SentinelAI’s tracked currency detections.</p></li>
+          <li><strong>HTTP</strong><p>The request and response protocol underlying the web APIs.</p></li>
+          <li><strong>Uvicorn</strong><p>Part of EnergyMap’s Python API stack.</p></li>
+        </ul></div></details>
+      <details class="skill-group" data-icon="db" >
+        <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#db"></use></svg><span>Databases</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chevron"></use></svg></summary>
+        <div class="skill-content"><p class="cluster-name" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#db"></use></svg> Databases</p><ul class="skill-nodes">
+          <li><strong>SQLite</strong><p>Part of SentinelAI’s application stack.</p></li>
+          <li><strong>MySQL</strong><p>A relational database in my toolkit.</p></li>
+          <li><strong>PostgreSQL</strong><p>A relational database system in my toolkit.</p></li>
+          <li><strong>Supabase</strong><p>A PostgreSQL-based backend platform in my toolkit.</p></li>
+          <li><strong>Relational Databases</strong><p>Structure data in related tables that can be queried with SQL.</p></li>
+        </ul></div></details>
+      <details class="skill-group" data-icon="tools" >
+        <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#tools"></use></svg><span>Developer tools</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chevron"></use></svg></summary>
+        <div class="skill-content"><p class="cluster-name" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#tools"></use></svg> Developer tools</p><ul class="skill-nodes">
+          <li><strong>Docker</strong><p>Packages the SentinelAI backend and dashboard for deployment.</p></li>
+          <li><strong>Git &amp; GitHub</strong><p>Version control and source hosting for projects including SentinelAI and EnergyMap.</p></li>
+          <li><strong>Linux</strong><p>An operating system in my development toolkit.</p></li>
+          <li><strong>Vercel</strong><p>Hosts frontend deployments for my web projects.</p></li>
+          <li><strong>VS Code</strong><p>A code editor in my development toolkit.</p></li>
+          <li><strong>Windows</strong><p>An operating system in my development toolkit.</p></li>
+          <li><strong>Debugging</strong><p>Tracing a failure to its cause and verifying the fix.</p></li>
+          <li><strong>Code Documentation</strong><p>Recording the intent, interface, and operation of code.</p></li>
+          <li><strong>Performance Optimization</strong><p>EnergyMap’s module-level profiles help locate resource-intensive code.</p></li>
+        </ul></div></details>
+      <details class="skill-group" data-icon="book" >
+        <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#book"></use></svg><span>CS fundamentals</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chevron"></use></svg></summary>
+        <div class="skill-content"><p class="cluster-name" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#book"></use></svg> CS fundamentals</p><ul class="skill-nodes">
+          <li><strong>Data Structures</strong><p>A core part of my coursework and 500+ LeetCode problems.</p></li>
+          <li><strong>Algorithms</strong><p>Part of my IIT Tirupati coursework and problem-solving practice.</p></li>
+          <li><strong>Complexity Analysis</strong><p>Evaluating how an algorithm’s time and space needs grow with input size.</p></li>
+          <li><strong>OOP</strong><p>Used in the Java desktop Banking System.</p></li>
+          <li><strong>Software Engineering</strong><p>Separating the interface, domain logic, and backend services in NeoGarden Enhanced.</p></li>
+          <li><strong>Problem Solving</strong><p>Practised across 500+ DSA problems on LeetCode.</p></li>
+          <li><strong>Algorithm Design</strong><p>Developing methods for solving problems and reasoning about their efficiency.</p></li>
+        </ul></div></details>
+      <div class="skill-context" hidden><span class="node-dot"></span><div><strong></strong><p></p></div></div></div></div>
+      <details class="coursework"><summary>Selected coursework <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#plus"></use></svg></summary><ul><li>DSA &amp; Algorithms</li><li>AI/ML &amp; Data Science</li><li>Artificial Intelligence</li><li>Discrete Mathematics</li><li>Computer Architecture</li><li>OOP (Java)</li><li>Software Engineering</li><li>Digital Logic Design</li><li>Theory of Computation</li><li>Operating Systems</li><li>Computer Networks</li></ul></details>
+    </div></section>
+    <section class="shell section education-scene" id="education" aria-labelledby="education-title">
+      <div><p class="eyebrow"><span class="tick"></span>Academic record</p><h2 id="education-title">Education<span>.</span></h2></div>
+        <div class="education"><h3 class="sr-only"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#cap"></use></svg> Education</h3>
+          <details open><summary><span><small>2024 – 2028</small>B.Tech. in Computer Science Engineering</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chevron"></use></svg></summary><p>Indian Institute of Technology, Tirupati</p><strong>7.78 CGPA</strong></details>
+          <details><summary><span><small>2024</small>Senior Secondary (12th)</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chevron"></use></svg></summary><p>TSBIE, Hyderabad</p><strong>97.8%</strong></details>
+          <details><summary><span><small>2022</small>Secondary (10th)</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chevron"></use></svg></summary><p>SSC Board, Telangana</p><strong>9.7 GPA</strong></details>
         </div>
+    </section>
+    <section id="achievements" class="section highlights" aria-labelledby="milestones-title"><div class="shell">
+      <p class="eyebrow"><span class="tick"></span>Achievements</p><h2 id="milestones-title">Milestones<span>.</span></h2>
+      <div class="milestones"><div><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chip"></use></svg><p class="milestone-value">Amazon ML</p><h3>Summer School</h3><p>2026 cohort</p></div>
+        <div><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#code"></use></svg><p class="milestone-value">500<span>+</span></p><h3>DSA problems solved</h3><a href="https://leetcode.com/u/_karthikgoud_24/" target="_blank" rel="noopener noreferrer">LeetCode profile <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg></a></div>
+        <div><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#award"></use></svg><p class="milestone-value">7,811</p><h3>All India Rank</h3><p>JEE Advanced · 2024</p></div>
       </div>
-
-      <div class="role-item reveal reveal-delay-1">
-        <div class="role-date">Present</div>
-        <div class="role-body">
-          <div class="role-title">Co-Coordinator</div>
-          <div class="role-org">Aranya Club · IIT Tirupati</div>
-        </div>
-      </div>
-
-      <div class="role-item reveal reveal-delay-2">
-        <div class="role-date">Present</div>
-        <div class="role-body">
-          <div class="role-title">Core Member</div>
-          <div class="role-org">Chaturanga Club · IIT Tirupati</div>
-        </div>
-      </div>
-
-      <div class="role-item reveal">
-        <div class="role-date">Aug 2025 — May 2026</div>
-        <div class="role-body">
-          <div class="role-title">Council Member</div>
-          <div class="role-org">Sports & Cultural Council · IIT Tirupati</div>
-        </div>
-      </div>
-
-      <div class="role-item reveal reveal-delay-1">
-        <div class="role-date">Dec 2025 — Feb 2026</div>
-        <div class="role-body">
-          <div class="role-title">Core Member</div>
-          <div class="role-org">Tirutsava Event Management & Marketing Committee · IIT Tirupati</div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<div class="grad-divider"></div>
-
-<!-- ACHIEVEMENTS -->
-<section id="achievements">
-  <div class="container">
-    <span class="section-label reveal">05 — Achievements</span>
-    <h2 class="section-title reveal">Milestones & <em>recognition</em></h2>
-    <div class="certs-grid">
-      <div class="cert-card reveal">
-        <div class="cert-icon">🤖</div>
-        <div>
-          <div class="cert-name">Amazon ML Summer School</div>
-          <div class="cert-type">2026</div>
-        </div>
-      </div>
-      <a href="https://leetcode.com/u/_karthikgoud_24/" class="cert-card reveal reveal-delay-1" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
-        <div class="cert-icon">⌨️</div>
-        <div>
-          <div class="cert-name">500+ DSA problems solved</div>
-          <div class="cert-type">LeetCode · View profile ↗</div>
-        </div>
-      </a>
-      <div class="cert-card reveal reveal-delay-2">
-        <div class="cert-icon">🏅</div>
-        <div>
-          <div class="cert-name">All India Rank 7,811</div>
-          <div class="cert-type">JEE Advanced · 2024</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="grad-divider"></div>
-
-<!-- CERTIFICATIONS -->
-<section id="certs">
-  <div class="container">
-    <span class="section-label reveal">06 — Certifications</span>
-    <h2 class="section-title reveal">Credentials</h2>
-    <div class="certs-grid">
-      <div class="cert-card reveal">
-        <div class="cert-icon">🎮</div>
-        <div>
-          <div class="cert-name">Game Development on Sustainable Development</div>
-          <div class="cert-type">Certification · 2024</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="grad-divider"></div>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="container">
-    <div class="contact-inner">
-      <span class="section-label reveal" style="display:block;text-align:center">07 — Contact</span>
-      <h2 class="section-title reveal" style="text-align:center">Let's build something <em>great</em></h2>
-      <p class="contact-tagline reveal">Open to internships, research opportunities, and collaborations with world-class teams. If you're building the future, I want to be part of it.</p>
-      <div class="contact-links reveal">
-        <a href="mailto:cs24b011@iittp.ac.in" class="contact-link">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-          Email
-        </a>
-        <a href="https://github.com/karthikgoud24" target="_blank" class="contact-link">
-          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-          GitHub
-        </a>
-        <a href="https://linkedin.com/in/karthikgoud24" target="_blank" class="contact-link">
-          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          LinkedIn
-        </a>
-        <a href="tel:+919000740892" class="contact-link">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-          +91 90007 40892
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-copy">© 2026 <span>G Karthik Goud</span> · IIT Tirupati</div>
-  <div class="footer-made">Crafted with <span style="color:var(--blue)">precision</span> · karthikgoud24</div>
-</footer>
-
-<script>
-const sections=document.querySelectorAll('section[id]');
-const navLinks=document.querySelectorAll('.nav-links a');
-window.addEventListener('scroll',()=>{
-  let current='';
-  sections.forEach(s=>{
-    if(window.scrollY>=s.offsetTop-200)current=s.id;
-  });
-  navLinks.forEach(a=>{
-    a.style.color=a.getAttribute('href')==='#'+current?'var(--white)':'';
-  });
-},{passive:true});
-</script>
+      <div class="credential" id="certs"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#award"></use></svg><div><small>Certification · 2024</small><h3>Game Development on Sustainable Development</h3></div></div>
+    </div></section>
+    <section id="roles" class="shell section roles-section" aria-labelledby="roles-title">
+      <div><p class="eyebrow"><span class="tick"></span>IIT Tirupati</p><h2 id="roles-title">Leadership &amp;<br>community<span>.</span></h2></div>
+      <ul class="role-list"><li><div><strong>Coordinator</strong><p>Tirutsava Event Management</p></div><small>Present</small></li><li><div><strong>Co-Coordinator</strong><p>Aranya Club</p></div><small>Present</small></li><li><div><strong>Core Member</strong><p>Chaturanga Club</p></div><small>Present</small></li><li><div><strong>Council Member</strong><p>Sports &amp; Cultural Council</p></div><small>Aug 2025 – May 2026</small></li><li><div><strong>Core Member</strong><p>Tirutsava Event Management &amp; Marketing Committee</p></div><small>Dec 2025 – Feb 2026</small></li></ul>
+    </section>
+    <section id="contact" class="contact-section" aria-labelledby="contact-title"><div class="shell">
+      <div class="contact-inner"><p class="eyebrow"><span class="tick"></span>Contact</p><h2 id="contact-title">Let’s build<br><em>something together.</em></h2>
+      <p>I’m open to internships, research opportunities, and collaborations.</p>
+      <div class="email-group"><a class="email-link" href="mailto:cs24b011@iittp.ac.in"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mail"></use></svg>cs24b011@iittp.ac.in</a><button id="copy-email" type="button" hidden aria-label="Copy email address" title="Copy email address"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#copy"></use></svg></button></div><span class="copy-feedback" role="status"></span>
+      <div class="socials"><a href="Karthik-Goud-Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a><a href="https://github.com/karthikgoud24" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"></use></svg>GitHub</a><a href="https://linkedin.com/in/karthikgoud24" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#linkedin"></use></svg>LinkedIn</a><a href="tel:+919000740892"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#phone"></use></svg>+91 90007 40892</a></div>
+      </div><div class="closing-fold" aria-hidden="true"><img src="assets/core/fold.webp" alt="" loading="lazy" width="400" height="400"></div>
+    </div></section>
+  </main>
+  <footer><div class="shell footer-row"><a class="brand" href="#hero" aria-label="Karthik Goud home"><img src="assets/mark.svg" width="31" height="31" alt="">Karthik Goud<span class="brand-period">.</span></a><p>© 2026 G Karthik Goud</p><a href="#hero">Back to top</a></div></footer>
+  <dialog id="command" data-lenis-prevent aria-labelledby="command-title"><div class="command-top"><h2 id="command-title">Quick navigation</h2><button class="icon-button" aria-label="Close command menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#close"></use></svg></button></div>
+    <div class="command-field"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#search"></use></svg><input type="search" autocomplete="off" inputmode="search" aria-label="Search sections and projects" placeholder="Search projects, skills, contact…"></div>
+    <div class="command-results" aria-label="Search results"></div><p class="command-empty" hidden>No matches. Try a project name or section.</p><div class="command-hint"><kbd>↑ ↓</kbd> navigate <kbd>Enter</kbd> open <kbd>Esc</kbd> close</div>
+  </dialog>
 </body>
 </html>
