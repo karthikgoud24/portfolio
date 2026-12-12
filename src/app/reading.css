@@ -1,0 +1,129 @@
+.subhead {
+  position: relative;
+}
+body:has(.reading) {
+  background: radial-gradient(ellipse 55% 55vh at 84% 0, #10213b, transparent), #04070e;
+}
+.reading {
+  max-width: 1180px;
+  padding: clamp(3.25rem, 8vh, 7rem) 6vw 8rem;
+  margin: auto;
+  font-size: 1.085rem;
+}
+.reading header {
+  padding-bottom: 4rem;
+}
+.study header {
+  padding-top: 4rem;
+}
+.reading header p:not(.kicker) {
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  max-width: 56ch;
+  color: var(--silver);
+}
+.reading header nav {
+  margin-top: 2rem;
+  font-size: 1rem;
+}
+.reading nav a {
+  padding-block: 10px;
+}
+.reading h1 {
+  font-size: clamp(2.85rem, 7vw, 6.8rem);
+  line-height: 1.02;
+  margin: 0.2em 0 0.3em;
+  letter-spacing: -0.065em;
+  font-weight: 530;
+  overflow-wrap: anywhere;
+}
+.reading h2 {
+  font-size: 1.65rem;
+  letter-spacing: -0.035em;
+}
+.reading h3 {
+  font-size: 1.46rem;
+}
+.reading h3 svg {
+  display: inline-block;
+}
+.reading section {
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  gap: 1.5rem;
+  padding: 2.8rem 0;
+  border-top: 1px solid var(--border);
+}
+.reading section p,
+.reading dd,
+.reading li {
+  line-height: 1.7;
+  color: #c7d2e3;
+}
+.reading p + p,
+.reading h3 + p,
+.reading dl div + div {
+  margin-top: 1rem;
+}
+.reading article + article {
+  margin-top: 2.1rem;
+  padding-top: 2.1rem;
+  border-top: 1px solid #acdef028;
+}
+.reading a:hover,
+.reading dt {
+  color: var(--accent);
+}
+.reading small {
+  display: block;
+  letter-spacing: 0.06em;
+  color: var(--silver);
+  margin: 1rem 0;
+  font-size: 0.8rem;
+}
+.reading figure {
+  margin-bottom: 3.5rem;
+  text-align: center;
+}
+.reading figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 75vh;
+  object-fit: contain;
+}
+.reading figcaption {
+  margin-top: 10px;
+  color: var(--silver);
+  font-size: 0.92rem;
+}
+.reading ul {
+  list-style: disc;
+  padding-left: 1rem;
+}
+.reading li {
+  margin-bottom: 0.7em;
+}
+.reading .flow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8em;
+}
+.reading .flow li:not(:last-child):after {
+  content: '→';
+  margin-left: 0.8em;
+  color: var(--accent);
+}
+.study footer {
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+.reading .external {
+  font-size: 0.96rem;
+}
+.reading .connect {
+  margin-bottom: 2rem;
+}
+.reading .mail {
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+}

@@ -1,0 +1,251 @@
+@import 'tailwindcss' source('../');
+@import 'lenis/dist/lenis.css';
+@import './interface.css';
+@import './chapters.css';
+@import './reading.css';
+@import './responsive.css';
+
+:root {
+  color-scheme: dark;
+  --ink: #03040a;
+  --navy: #080d1b;
+  --accent: #78dfff;
+  --white: #f5f7ff;
+  --silver: #b9c5d6;
+  --border: rgb(185 211 247/0.25);
+  --gutter: 5vw;
+  --edge: 8.7vw;
+  --progress: 0;
+}
+body {
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--geist), Arial, sans-serif;
+  font-size: clamp(1rem, 1.08vw, 1.45rem);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  box-sizing: border-box;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+button,
+a,
+summary {
+  touch-action: manipulation;
+}
+a,
+button,
+summary {
+  transition:
+    color 0.2s,
+    background-color 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+.chapter:focus {
+  outline: none;
+}
+@media (scripting: none) {
+  .boot,
+  .settings,
+  .menu,
+  .project-buttons,
+  .lab,
+  .rail a[href='#laboratory'],
+  .connect button {
+    display: none !important;
+  }
+  .matte {
+    position: absolute;
+    height: 100svh;
+  }
+  .cosmos {
+    position: absolute;
+    height: 100%;
+  }
+  .experience {
+    position: relative;
+  }
+  .hud {
+    display: none;
+  }
+}
+::selection {
+  color: var(--ink);
+  background: var(--accent);
+}
+svg {
+  flex: none;
+  stroke-width: 1.65;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--space), sans-serif;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(2.65rem, 4.65vw, 7.5rem);
+  line-height: 1.055;
+  font-weight: 520;
+  letter-spacing: -0.058em;
+}
+h3 {
+  font-size: clamp(1.35rem, 1.6vw, 2.8rem);
+  font-weight: 550;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+.muted {
+  color: var(--silver);
+}
+.skip {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  background: #fff;
+  z-index: 100;
+  color: var(--ink);
+  padding: 12px;
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: translateY(0);
+}
+.action,
+.circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.72em;
+  min-height: 3.45em;
+  padding: 0.8em 1.65em;
+  border-radius: 99px;
+  border: 1px solid rgb(210 231 255/0.36);
+  background: rgb(4 10 19/0.46);
+  color: var(--white);
+  font-size: clamp(0.91rem, 1.02vw, 1.38rem);
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.action svg,
+.circle svg {
+  width: 1.27em;
+  height: 1.27em;
+}
+.circle {
+  width: 3em;
+  height: 3em;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+.action:hover,
+.circle:hover {
+  border-color: var(--accent);
+  background: #0c2132;
+  color: var(--accent);
+}
+.action.primary {
+  font-weight: 600;
+  background: var(--accent);
+  color: #03121e;
+  border-color: var(--accent);
+  box-shadow: 0 0 30px #65d9ff16;
+}
+.action.primary:hover {
+  background: #b9f1ff;
+  box-shadow: 0 0 30px #65d9ff35;
+}
+.external,
+.mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  color: var(--accent);
+  font-weight: 530;
+}
+.external:hover,
+.mail:hover,
+.log a:hover {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.kicker,
+.role,
+.hud,
+.brand,
+.boot,
+.world small,
+.project-buttons span,
+.journey small,
+.reading small,
+.contact footer > span {
+  font-family: var(--mono), monospace;
+  font-size: clamp(0.69rem, 0.79vw, 1.13rem);
+  letter-spacing: 0.145em;
+  line-height: 1.48;
+  text-transform: uppercase;
+}
+.kicker,
+.role {
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin-bottom: 1.7em;
+}
+.kicker span {
+  color: var(--silver);
+}
+@keyframes glow {
+  50% {
+    opacity: 0.48;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes boot-out {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  .boot {
+    display: none !important;
+  }
+}
+html[data-mode='still'] *,
+html[data-mode='still'] *::before,
+html[data-mode='still'] *::after {
+  animation: none !important;
+  transition: none !important;
+}

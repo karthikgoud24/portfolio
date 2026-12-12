@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://portfolio-iota-woad-65.vercel.app/sitemap.xml

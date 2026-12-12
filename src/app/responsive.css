@@ -1,0 +1,498 @@
+@media (min-width: 961px) {
+  .chapter.contact {
+    padding-bottom: max(10rem, 20svh);
+  }
+  .contact footer {
+    bottom: 11svh;
+  }
+  .origin .copy h2 {
+    font-size: clamp(2.45rem, min(4.25vw, 7svh), 6rem);
+  }
+  .origin .copy .intro {
+    margin-top: 0.8em;
+  }
+  .origin .copy > p:not(.kicker) {
+    line-height: 1.54;
+  }
+}
+@media (min-width: 2200px) {
+  .chapter {
+    padding-inline: 11vw;
+  }
+  .orbit-map {
+    margin-inline: -11vw;
+  }
+  .strip {
+    padding-inline: 11vw;
+    scroll-padding-inline: 11vw;
+  }
+}
+@media (max-width: 1120px) {
+  .primary-nav {
+    gap: 1.55rem;
+    left: 48%;
+  }
+  .hero-actions {
+    font-size: 0.9rem;
+  }
+  .hero-actions .action {
+    padding-inline: 1.4em;
+  }
+  .headline {
+    font-size: clamp(1.4rem, 2.45vw, 2.3rem);
+  }
+  .copy h2,
+  .journey h2,
+  .knowledge h2,
+  .lab h2 {
+    font-size: 4.7vw;
+  }
+  .world h3 {
+    font-size: 1.12rem;
+  }
+  .constellation button {
+    font-size: 0.78rem;
+  }
+}
+@media (max-width: 960px) {
+  .primary-nav,
+  .rail,
+  .fixed-top .resume {
+    display: none;
+  }
+  .tools .menu {
+    display: inline-flex;
+  }
+  .identity h1 {
+    font-size: min(12.5vw, 16svh);
+  }
+  .origin,
+  .knowledge,
+  .journey,
+  .lab {
+    grid-template-columns: 1fr;
+    gap: 2.3rem;
+  }
+  .globe,
+  .station {
+    width: min(68vw, 48vh);
+    grid-row: 1;
+  }
+  .copy h2,
+  .journey h2,
+  .knowledge h2,
+  .lab h2,
+  .galaxy h2,
+  .contact h2 {
+    font-size: clamp(2.4rem, 6.4vw, 4.6rem);
+  }
+  .copy h2 br,
+  .journey h2 br,
+  .knowledge h2 br,
+  .lab h2 br {
+    display: none;
+  }
+  .copy h2,
+  .journey h2,
+  .knowledge h2,
+  .lab h2 {
+    max-width: 16ch;
+  }
+  .journey > div {
+    position: static;
+  }
+  .world {
+    flex-basis: 33.333%;
+  }
+  .constellation {
+    height: min(42vh, 420px);
+  }
+  .chart {
+    max-width: 650px;
+    margin: auto;
+    width: 100%;
+  }
+  .skill-tabs {
+    margin-top: 1.55rem;
+  }
+  .constellation button {
+    font-size: 0.94rem;
+  }
+  .journey ol {
+    margin-left: 10px;
+  }
+  .contact {
+    min-height: max(890px, 100svh);
+  }
+  .contact footer {
+    bottom: 12svh;
+  }
+  .sun {
+    top: 25%;
+    left: 76%;
+  }
+  .locator em {
+    display: none;
+  }
+  .galaxy .section-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .reading section {
+    grid-template-columns: 1fr;
+  }
+  .matte img {
+    object-position: 64% center;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .hero {
+    justify-content: flex-start;
+    padding-top: max(150px, 20svh);
+    min-height: max(760px, 100svh);
+  }
+  .matte {
+    background: url(/space/sky.webp) center/cover;
+  }
+  .matte img {
+    height: 73%;
+    position: absolute;
+    bottom: 0;
+    object-position: 66% center;
+    mask-image: linear-gradient(transparent, black 32%);
+  }
+  .matte:after {
+    background:
+      linear-gradient(0deg, #01040ab0, transparent 24%, transparent 48%, #01040aa8 77%),
+      linear-gradient(90deg, #00040a88, transparent 82%);
+  }
+  .identity h1 {
+    font-size: 14.1vw;
+  }
+  .headline {
+    font-size: 3.72vw;
+  }
+  .degree {
+    font-size: 2.12vw;
+  }
+  .hero-actions {
+    margin-top: 2.7rem;
+  }
+  .hero-actions .action:not(.primary) {
+    background: #040810b8;
+  }
+}
+@media (max-width: 700px) {
+  .cosmos:before,
+  .matte,
+  .boot {
+    background-image: url(/space/sky-sm.webp);
+  }
+  .experience,
+  .subhead {
+    --gutter: 5.5vw;
+    --edge: 6vw;
+  }
+  .topbar {
+    padding-block: max(env(safe-area-inset-top), 17px) 14px;
+  }
+  .fixed-top {
+    background: linear-gradient(#02060deb, transparent);
+  }
+  .brand {
+    font-size: 0.57rem;
+    gap: 0.58em;
+    letter-spacing: 0.14em;
+  }
+  .brand .mark {
+    width: 38px;
+  }
+  .tools {
+    gap: 8px;
+  }
+  .topbar .action {
+    font-size: 0.78rem;
+    padding: 0 1em;
+    gap: 0.52em;
+    min-height: 44px;
+  }
+  .tools .circle {
+    width: 44px;
+    height: 44px;
+  }
+  .chapter {
+    padding-block: 6.5rem 5.5rem;
+  }
+  .chapter.hero {
+    padding-top: max(110px, 16.5svh);
+    min-height: max(700px, 100svh);
+  }
+  .matte img {
+    height: 57%;
+    object-position: 75% center;
+  }
+  .matte:after {
+    background: linear-gradient(
+      #01030ab8 0%,
+      #02050a65 41%,
+      transparent 58%,
+      transparent 76%,
+      #020409d9 100%
+    );
+  }
+  .identity .role {
+    font-size: 0.67rem;
+    margin-bottom: 1.25rem;
+  }
+  .identity h1 {
+    font-size: 16.2vw;
+    line-height: 0.97;
+  }
+  .headline {
+    font-size: clamp(1.12rem, 5vw, 1.8rem);
+    margin-top: 1.3rem;
+  }
+  .degree {
+    font-size: clamp(0.72rem, 3.17vw, 1.05rem);
+    gap: 0.65em;
+  }
+  .hero-actions {
+    gap: 0.7em;
+    margin-top: 1.7rem;
+  }
+  .hero-actions .action {
+    font-size: clamp(0.76rem, 3.3vw, 0.94rem);
+    gap: 0.62em;
+    padding-inline: 1.24em;
+    min-height: 46px;
+  }
+  .hud {
+    font-size: 0.6rem;
+    bottom: max(env(safe-area-inset-bottom), 14px);
+  }
+  .hud .scroll-cue {
+    font-size: 0;
+    min-width: 44px;
+    justify-content: center;
+  }
+  .mouse {
+    font-size: 0.7rem;
+  }
+  .track {
+    width: 2.8rem;
+  }
+  .settings span {
+    display: none;
+  }
+  .hud > * {
+    gap: 0.7em;
+  }
+  .galaxy .section-head {
+    gap: 1.4rem;
+  }
+  .world {
+    flex-basis: 50%;
+    min-height: 255px;
+  }
+  .world h3 {
+    font-size: clamp(0.92rem, 4vw, 1.15rem);
+    max-width: 95%;
+  }
+  .world small {
+    font-size: 0.59rem;
+    letter-spacing: 0.04em;
+    max-width: 94%;
+  }
+  .world:nth-child(n) .orbit-body {
+    width: min(27vw, 15vh);
+  }
+  .strip {
+    padding: 1.5em var(--edge);
+    mask-image: linear-gradient(90deg, transparent 3%, #000 7%, #000 93%, transparent 97%);
+  }
+  .world:nth-child(even) {
+    padding-bottom: 15%;
+  }
+  .project-foot {
+    align-items: flex-start;
+    flex-direction: column-reverse;
+    gap: 1em;
+  }
+  .project-foot p {
+    min-height: 5.1em;
+  }
+  .project-buttons {
+    margin: auto;
+  }
+  .copy h2,
+  .journey h2,
+  .knowledge h2,
+  .lab h2,
+  .galaxy h2,
+  .contact h2 {
+    font-size: clamp(2rem, 8.2vw, 3.35rem);
+    line-height: 1.12;
+  }
+  .globe,
+  .station {
+    width: 65vw;
+  }
+  .copy .intro {
+    font-size: 1.1em;
+  }
+  .kicker {
+    font-size: 0.655rem;
+    letter-spacing: 0.12em;
+  }
+  .skill-tabs {
+    font-size: 0.92rem;
+  }
+  .constellation {
+    height: 330px;
+  }
+  .constellation button {
+    font-size: clamp(0.69rem, 3.12vw, 0.92rem);
+    max-width: 28vw;
+    overflow-wrap: anywhere;
+  }
+  .contact {
+    min-height: max(775px, 100svh);
+    padding-bottom: 9rem;
+  }
+  .contact footer > span {
+    font-size: 0.57rem;
+  }
+  .contact .sun {
+    top: 20%;
+    left: 71%;
+  }
+  .contact .sun:before {
+    inset: -49vw;
+  }
+  .mail {
+    font-size: clamp(1rem, 5.1vw, 1.42rem);
+  }
+  .connect .action {
+    font-size: 0.8rem;
+    padding-inline: 1em;
+  }
+  .connect .external {
+    font-size: 0.93em;
+  }
+  .connect > div:last-child {
+    column-gap: 1em;
+  }
+  .reading {
+    font-size: 1rem;
+    padding-top: 2rem;
+  }
+  .reading section {
+    padding: 2rem 0;
+  }
+  .reading header {
+    padding-bottom: 2.8rem;
+  }
+  .reading h1 {
+    font-size: clamp(2.5rem, 11.5vw, 4rem);
+  }
+}
+@media (max-width: 365px) {
+  .tools .action svg,
+  .hero-actions .action:not(.primary) svg {
+    display: none;
+  }
+  .hero-actions .action {
+    padding-inline: 0.9em;
+  }
+  .degree {
+    font-size: 0.665rem;
+  }
+  .identity .headline {
+    font-size: 1rem;
+  }
+  .reading .mail {
+    font-size: 1rem;
+  }
+  .topbar .action {
+    font-size: 0.72rem;
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  .topbar {
+    padding-top: 10px;
+  }
+  .hud {
+    bottom: 2px;
+    background: #020409a6;
+  }
+  .rail {
+    display: none;
+  }
+  .hero.chapter {
+    min-height: max(375px, 100svh);
+    padding-block: 70px 54px;
+  }
+  .identity .role {
+    margin-bottom: 10px;
+    font-size: 0.6rem;
+  }
+  .chapter.hero .identity h1 {
+    font-size: min(8vw, 13svh);
+  }
+  .identity .hero-actions {
+    margin-top: 14px;
+  }
+  .identity .hero-actions .action {
+    font-size: 0.76rem;
+    min-height: 44px;
+  }
+  .identity .headline {
+    font-size: 1.1rem;
+    margin: 0.7em 0 0.2em;
+  }
+  .identity .degree {
+    font-size: 0.8rem;
+  }
+  .chapter.galaxy {
+    padding-block: 85px;
+  }
+  .galaxy .section-head {
+    align-items: center;
+    flex-direction: row;
+  }
+  .galaxy .section-head h2 {
+    font-size: 1.7rem;
+  }
+  .galaxy .world {
+    min-height: 170px;
+  }
+  .galaxy .orbit-body {
+    width: 88px;
+  }
+  .galaxy .world h3 {
+    margin-top: 18px;
+  }
+  .matte:after {
+    background: linear-gradient(90deg, #02050aab, transparent 68%);
+  }
+  .identity h1 {
+    font-size: min(10vw, 85px);
+  }
+  .hero-actions {
+    margin-top: 1.3rem;
+  }
+  .headline {
+    font-size: 1.25rem;
+    margin-top: 1rem;
+  }
+  .matte img {
+    height: 100%;
+    mask-image: none;
+  }
+  .contact {
+    min-height: 720px;
+  }
+  .journey > div {
+    position: static;
+  }
+}

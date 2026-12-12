@@ -1,7 +1,4 @@
-import js from "@eslint/js";
-import globals from "globals";
-export default [
-  js.configs.recommended,
-  {files:["**/*.js"],languageOptions:{globals:{...globals.browser,...globals.node}}}
-];
-
+import { defineConfig } from 'eslint/config';
+import core from 'eslint-config-next/core-web-vitals';
+import typescript from 'eslint-config-next/typescript';
+export default defineConfig([...core, ...typescript]);
