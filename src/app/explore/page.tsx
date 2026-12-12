@@ -55,9 +55,7 @@ export default function Explore() {
                 <p>{p.summary}</p>
                 <small>{p.stack.join(' / ')}</small>
                 <div className="flex gap-6 mt-3">
-                  <External href={p.repo}>
-                    {p.slug === 'rag-agent' ? 'Academic notes' : 'GitHub'}
-                  </External>
+                  <External href={p.repo}>GitHub</External>
                   {p.demo && <External href={p.demo}>Live demo</External>}
                 </div>
               </article>

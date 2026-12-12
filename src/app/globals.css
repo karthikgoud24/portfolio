@@ -21,9 +21,13 @@ body {
   background: var(--ink);
   color: var(--white);
   font-family: var(--geist), Arial, sans-serif;
-  font-size: clamp(1rem, 1.08vw, 1.45rem);
-  line-height: 1.55;
+  font-size: clamp(1rem, 1.16vw, 1.45rem);
+  font-weight: 430;
+  line-height: 1.6;
+  font-kerning: normal;
+  text-rendering: geometricPrecision;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 * {
   box-sizing: border-box;
@@ -101,15 +105,16 @@ h3 {
 }
 h2 {
   font-size: clamp(2.65rem, 4.65vw, 7.5rem);
-  line-height: 1.055;
-  font-weight: 520;
-  letter-spacing: -0.058em;
+  line-height: 1.09;
+  font-weight: 560;
+  letter-spacing: -0.042em;
 }
 h3 {
+  font-family: var(--geist), sans-serif;
   font-size: clamp(1.35rem, 1.6vw, 2.8rem);
-  font-weight: 550;
+  font-weight: 590;
   line-height: 1.25;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.022em;
 }
 .muted {
   color: var(--silver);
@@ -139,8 +144,8 @@ h3 {
   border: 1px solid rgb(210 231 255/0.36);
   background: rgb(4 10 19/0.46);
   color: var(--white);
-  font-size: clamp(0.91rem, 1.02vw, 1.38rem);
-  font-weight: 500;
+  font-size: clamp(0.96rem, 1.1vw, 1.38rem);
+  font-weight: 540;
   line-height: 1.25;
   white-space: nowrap;
 }
@@ -191,16 +196,14 @@ h3 {
 .kicker,
 .role,
 .hud,
-.brand,
 .boot,
-.world small,
 .project-buttons span,
 .journey small,
-.reading small,
 .contact footer > span {
   font-family: var(--mono), monospace;
-  font-size: clamp(0.69rem, 0.79vw, 1.13rem);
-  letter-spacing: 0.145em;
+  font-size: clamp(0.75rem, 0.86vw, 1.13rem);
+  font-weight: 400;
+  letter-spacing: 0.095em;
   line-height: 1.48;
   text-transform: uppercase;
 }

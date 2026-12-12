@@ -7,11 +7,11 @@ const stars = [
   [17, 36],
   [45, 15],
   [78, 26],
-  [86, 62],
-  [55, 51],
-  [61, 85],
-  [26, 79],
-  [10, 60],
+  [84, 62],
+  [49, 44],
+  [61, 81],
+  [27, 78],
+  [13, 60],
 ];
 export default function Constellation() {
   const [group, select] = useState(0);
@@ -52,7 +52,10 @@ export default function Constellation() {
                 .map((point) => point.join(','))
                 .join(' ')}
             />
-            <path d="M17 36 L55 51 L45 15 M55 51 L78 26" pathLength="1" />
+            <path
+              d={`M${stars[0]} L${stars[4]} L${stars[1]} M${stars[4]} L${stars[2]}`}
+              pathLength="1"
+            />
           </svg>
           {list.map((s, i) => (
             <button

@@ -1,6 +1,6 @@
 # Beyond the Horizon
 
-Karthik Goud’s developer portfolio has two entry points. [Cinematic mode](http://localhost:3000/) follows a single WebGL scene from orbital sunrise through eight project worlds. [Quick Explore](http://localhost:3000/explore) presents the full professional record in HTML without loading the 3D renderer. Both use the same project URLs, résumé and contact details.
+Karthik Goud’s developer portfolio has two entry points. [Cinematic mode](http://localhost:3000/) follows a single WebGL scene from orbital sunrise through ten project worlds. [Quick Explore](http://localhost:3000/explore) presents the full professional record in HTML without loading the 3D renderer. Both use the same project URLs, résumé and contact details.
 
 ![Karthik Goud above the planetary horizon](public/preview.jpg)
 
@@ -76,7 +76,7 @@ The hero uses a locally generated sunrise plate with an independently rotating s
 - Update `src/data/portfolio.ts` for identity, education, achievements, leadership, contacts and the dated timeline. Update metadata in `src/app/layout.tsx` and `src/app/page.tsx` when changing the site owner. Replace `public/Karthik-Goud-Resume.pdf` to publish a new résumé.
 - Add a unique URL-safe slug and a complete `Project` record in `src/data/projects.ts`. Pick a supported surface and tint. Include a verified repository, a short flow in `path` and only working demo URLs. Place an authentic capture under `public/images` and set `image` to its filename and description. Omit optional properties when unavailable.
 - Both project lists, the static route, sitemap, related links and terminal read this configuration. Use consistent stack names in `src/data/skills.ts` for matching. The star layout currently supports eight skills per group. Extend the coordinate list for larger groups.
-- Verify the case study by opening its direct URL and returning to both lists. Regenerate the social card from the actual hero if the name or visual identity changes.
+- Keep one entry per original repository and credit team contributions and existing environments. When changing the selection, update the expected repository list in `tests/portfolio.spec.ts`. Check the direct URL and the return link from each view. The redirects in `next.config.ts` preserve bookmarks for retired entries.
 
 ## Testing and measurement
 
@@ -98,7 +98,8 @@ The scripts accept a `PORTFOLIO_URL` override. Capture saves images and an error
 ## Assets and attribution
 
 - The supplied résumé and original project captures belong to their respective authors. DocuMerge and SentinelAI screenshots came from the prior portfolio’s live-app captures. NeoGarden Enhanced and Aqua Insights use the existing repository captures. VisionForge uses the [upstream workspace screenshot](https://github.com/karthikgoud24/visionforge-ai/tree/main/docs/screenshots) under its [MIT license](public/licenses/visionforge.txt).
-- The [academic notes](https://github.com/karthikgoud24/visionforge-ai/blob/main/legacy/README.md) and the locally available original script inform the RAG Agent page. The original media has uncertain redistribution rights and stays out of the site. EnergyMap and Banking System use text and architecture flows because authentic screenshots were unavailable.
+- The [academic notes](https://github.com/karthikgoud24/visionforge-ai/blob/main/legacy/README.md) and original script inform the RAG Agent section of VisionForge AI. The original media has uncertain redistribution rights and stays out of the site.
+- [TaskPilot](https://github.com/karthikgoud24/Taskpilot), the [RISC-V simulator](https://github.com/karthikgoud24/riscv-pipeline-simulator-cache-virtualmemory), [chess agents](https://github.com/karthikgoud24/Chess-using-AlphaBeta-SSSstar-agent/blob/main/README_AI.md), [Tetris agent](https://github.com/karthikgoud24/Tetris-Using-Expectimax-agent/blob/master/agent.py) and Banking System use written case studies and data flows. The agents run on gym-chess and gym-simpletetris respectively.
 - Earth terrain uses [NASA Earth Observatory’s July Blue Marble Next Generation map](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/), downsampled and encoded locally. Credit NASA Earth Observatory, Reto Stöckli and the Blue Marble team. See [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). Clouds and night lights are artistic simulations.
 - The original sky and sunrise were created for this project with built-in image generation. The [prompts and filenames](docs/artwork.md) distinguish them from project evidence. The orbital mark and shaders were authored for the portfolio. No audio plays.
 - Geist, Space Grotesk and JetBrains Mono use the SIL Open Font License. Their license notices are in [public/licenses](public/licenses). Dependencies retain their own licenses.

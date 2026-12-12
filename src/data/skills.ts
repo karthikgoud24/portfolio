@@ -1,7 +1,7 @@
 import { projects } from './projects';
 export const skills: { group: string; items: string[] }[] = [
-  { group: 'Programming', items: ['Python', 'JavaScript', 'TypeScript', 'Java', 'C++', 'C', 'SQL'] },
-  { group: 'Frontend', items: ['React', 'Next.js', 'HTML', 'CSS', 'Vite', 'AJAX'] },
+  { group: 'Programming', items: ['Python', 'JavaScript', 'TypeScript', 'Java', 'C++', 'C', 'SQL', 'Dart'] },
+  { group: 'Frontend', items: ['React', 'Next.js', 'HTML', 'CSS', 'Vite', 'AJAX', 'Flutter'] },
   { group: 'Backend', items: ['FastAPI', 'Node.js', 'Express.js', 'REST APIs', 'WebSocket', 'HTTP'] },
   { group: 'Databases', items: ['SQLite', 'MySQL', 'PostgreSQL', 'Chroma', 'NoSQL'] },
   {
@@ -27,6 +27,8 @@ export const skills: { group: string; items: string[] }[] = [
       'Operating systems',
       'Computer networks',
       'Software engineering',
+      'Computer architecture',
+      'Virtual memory',
     ],
   },
 ];

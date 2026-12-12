@@ -5,7 +5,7 @@ export interface Project {
   title: string;
   category: string;
   color: string;
-  surface: 'metal' | 'garden' | 'crystal' | 'network' | 'lava' | 'dune' | 'ice' | 'gas';
+  surface: 'metal' | 'garden' | 'crystal' | 'network' | 'lava' | 'dune' | 'ice' | 'gas' | 'marble' | 'mosaic';
   summary: string;
   problem: string;
   implementation: string[];
@@ -15,6 +15,7 @@ export interface Project {
   repo: string;
   demo?: string;
   image?: [string, string];
+  origin?: { id: string; title: string; description: string; source: string };
 }
 
 const github = person.github + '/';
@@ -53,7 +54,7 @@ export const projects: Project[] = [
     problem:
       'Moving a plant changes the space available to its neighbours. A useful planner needs to respond to manual edits as well as generate a first arrangement.',
     implementation: [
-      'Our five-person team built a grid canvas that redraws the garden when a plant is placed or removed.',
+      'On our five-person team, I worked on the editor layout, AI integration and backend routes. I also helped test and document the planner.',
       'Node.js and Express serve plant information and handle layout requests through REST APIs.',
       'Rule-based placement proposes an arrangement. The editor keeps rendering separate from planting rules so people can revise the result.',
     ],
@@ -97,27 +98,34 @@ export const projects: Project[] = [
     ],
     repo: github + 'visionforge-ai',
     image: ['workspace.png', 'VisionForge studio workspace with media editing controls'],
+    origin: {
+      id: 'rag-agent',
+      title: 'RAG Agent',
+      description:
+        'VisionForge grew out of my Python agent for computer vision tasks. It split PDF, HTML and text references into passages, indexed them in Chroma with Nomic embeddings and retrieved relevant examples for a local model running in Ollama. When a generated script failed, the agent sent the traceback back to the model for up to three corrections.',
+      source: github + 'visionforge-ai/blob/main/legacy/README.md',
+    },
   },
   {
-    slug: 'rag-agent',
-    title: 'RAG Agent',
-    category: 'Retrieval & generation',
+    slug: 'taskpilot',
+    title: 'TaskPilot',
+    category: 'Browser automation',
     surface: 'network',
     color: '#5de5fa',
     summary:
-      'The academic precursor to VisionForge AI retrieves documentation and uses local models to write and correct computer vision scripts.',
+      'A Chrome extension that finds movie showtimes and adjacent seats on BookMyShow after you approve the plan.',
     problem:
-      'A single request can span several libraries. The model needs the right API references for each step and a way to respond to execution errors.',
+      '“Two seats tomorrow evening” leaves out the film, city and preferred cinema. The extension needs to ask for the missing details and keep track of the choices already made.',
     implementation: [
-      'The original Python agent reads local or HTTP documentation, including PDF, HTML and plain text. It splits the documents into chunks and embeds them with nomic-embed-text in an ephemeral Chroma index.',
-      'Clause-based queries retrieve relevant passages. A local coding model served by Ollama uses those references to generate Python.',
-      'The agent runs the saved script in a subprocess and returns a traceback to the model on failure. It allows up to three corrections. The public repository documents this experiment in its academic notes.',
+      'The React interface uses Gemini or OpenAI to extract booking preferences. A schema checks the result before the user reviews it.',
+      'After approval, a Chrome service worker coordinates content scripts that check the city and date, filter showtimes and rank blocks of available seats.',
+      'If the page layout is unfamiliar, the extension hands control back to the user. The user always handles checkout and payment.',
     ],
-    path: ['Documents', 'Nomic embeddings', 'Chroma retrieval', 'Ollama', 'Python + feedback'],
+    path: ['Request', 'Validated preferences', 'User approval', 'Seat selection', 'Handoff'],
     lesson:
-      'The recorded tasks all ran on the first attempt. Testing the correction loop therefore needs a separate experiment that deliberately triggers a failure.',
-    stack: ['Python', 'RAG', 'Ollama', 'Chroma', 'PyTorch', 'OpenCV', 'Computer vision'],
-    repo: github + 'visionforge-ai/blob/main/legacy/README.md',
+      'Separating language interpretation from browser actions lets me test tricky cases like a sold-out row or a time window that crosses noon without calling a model.',
+    stack: ['TypeScript', 'React', 'Vite', 'Chrome Extensions', 'Gemini', 'OpenAI', 'Testing'],
+    repo: github + 'Taskpilot',
   },
   {
     slug: 'sentinelai',
@@ -157,25 +165,67 @@ export const projects: Project[] = [
     image: ['sentinel-ui.webp', 'SentinelAI public safety application'],
   },
   {
-    slug: 'energymap',
-    title: 'EnergyMap',
-    category: 'Developer tooling',
+    slug: 'riscv-pipeline-simulator',
+    title: 'RISC-V Pipeline Simulator',
+    category: 'Computer architecture',
     surface: 'dune',
     color: '#ffcd81',
     summary:
-      'Connect Python test execution with hardware energy readings and explore estimates by module.',
+      'A five-stage CPU simulator that shows where a RISC-V program loses cycles to instruction dependencies and memory access.',
     problem:
-      'A machine reports energy for an entire run. That total gives a developer little guidance about which dependency to inspect first.',
+      'Two programs with the same instruction count can finish many cycles apart. Our two-person team wanted to see which delays came from the pipeline and which came from memory.',
     implementation: [
-      'Run test cases while reading hardware energy counters through RAPL.',
-      'Use execution traces and static analysis of the Python syntax tree to map tests to modules.',
-      'Aggregate statistics through FastAPI and explore the hierarchy in a React dashboard.',
+      'We built the simulator in C++17. It follows each instruction through fetch, decode, execute, memory access and writeback.',
+      'Configurable forwarding lets us compare the stalls caused by a dependency with and without a shortcut between stages.',
+      'A separate trace mode replays recorded workloads through a translation lookaside buffer, page table and L1 data cache. It reports misses, page faults and cycle penalties.',
     ],
-    path: ['Tests + RAPL', 'Module mapping', 'FastAPI', 'React hierarchy'],
+    path: ['Assembly', 'Instruction parser', 'Five-stage pipeline', 'Cycle and stall counts'],
     lesson:
-      'Module attribution depends on which tests exercise a dependency. Keeping the test mapping visible helps explain how an estimate was derived.',
-    stack: ['Python', 'FastAPI', 'React', 'JavaScript', 'REST APIs', 'Testing', 'Linux'],
-    repo: github + 'EnergyMap',
+      'A load followed immediately by an instruction that needs its result still costs a cycle with forwarding enabled. Seeing that stall in the trace made the timing constraint clear.',
+    stack: ['C++', 'RISC-V', 'Computer architecture', 'Virtual memory', 'Make'],
+    repo: github + 'riscv-pipeline-simulator-cache-virtualmemory',
+  },
+  {
+    slug: 'chess-ai-agents',
+    title: 'Chess AI Agents',
+    category: 'Adversarial search',
+    surface: 'marble',
+    color: '#f5e2bd',
+    summary:
+      'Two chess agents that use the same board evaluation to compare alpha-beta pruning with SSS* search.',
+    problem:
+      'A chess position can have dozens of legal moves. Which branches should an agent explore first when it can only look a few moves ahead?',
+    implementation: [
+      'I wrote the agents and evaluation code on top of the gym-chess environment. Both agents score material, mobility, centre control, king safety and pawn structure.',
+      'The alpha-beta agent searches depth first and skips branches that cannot improve the result. The SSS* agent uses a priority queue to choose which position to expand next.',
+      'A command-line runner lets either agent play against the other or a random opponent at a chosen search depth.',
+    ],
+    path: ['Board position', 'Legal moves', 'Alpha-beta or SSS*', 'Position score', 'Chosen move'],
+    lesson:
+      'Sharing a scoring function makes the search order easier to study. A different move can then be traced back to the positions each agent explored.',
+    stack: ['Python', 'Algorithms', 'Data structures', 'gym-chess', 'python-chess'],
+    repo: github + 'Chess-using-AlphaBeta-SSSstar-agent',
+  },
+  {
+    slug: 'tetris-agent',
+    title: 'Tetris Agent',
+    category: 'Heuristic search',
+    surface: 'mosaic',
+    color: '#fb99cf',
+    summary:
+      'A Python agent that tries different rotations and columns, then picks the placement that leaves the stack low and even.',
+    problem:
+      'A placement that looks good for the current piece can leave a steep gap for the next one. The agent needs a way to compare the boards that different moves would produce.',
+    implementation: [
+      'I built the agent on the gym-simpletetris environment. It tests four rotations and ten column targets on copies of the current game.',
+      'The placement score penalises total column height and differences between neighbouring columns. The agent plays the best sequence of actions on the live board.',
+      'I also explored expectimax in a separate search routine. Its chance step reuses the current board as an approximation. The main loop uses the placement score directly.',
+    ],
+    path: ['Board state', 'Candidate placements', 'Simulated boards', 'Height and roughness', 'Actions'],
+    lesson:
+      'A low stack can still be difficult to play on. Comparing neighbouring heights gives the agent a reason to avoid leaving a tall, narrow gap.',
+    stack: ['Python', 'NumPy', 'Algorithms', 'OpenAI Gym', 'Expectimax'],
+    repo: github + 'Tetris-Using-Expectimax-agent',
   },
   {
     slug: 'aqua-insights',
@@ -184,18 +234,18 @@ export const projects: Project[] = [
     surface: 'ice',
     color: '#7bb1ff',
     summary:
-      'A team project that brings water quality reports, visual analysis and a community map into one interface.',
+      'A Flutter app that combines local water quality reports with quizzes and illustrated lessons for children.',
     problem:
       'A reading alone gives a resident little information about where an issue was observed or how to report it.',
     implementation: [
-      'The reporting flow collects a location, severity and supporting media.',
-      'The map groups reports by severity, with filters for category and date.',
-      'The analysis work explores water quality datasets with Python plots and a potability model.',
+      'Our team built the mobile interface in Flutter and Dart. Residents can report issues with a location and supporting media.',
+      'I helped design and build Kids Corner, where children learn about water quality through comics, quizzes and games.',
+      'I also worked on the sanitation and treatment lessons, accessibility checks, testing and deployment.',
     ],
     path: ['Observation', 'Report', 'Location and severity', 'Community map'],
     lesson:
       'Keep observations and model estimates distinct. A photo or a prediction cannot establish that water is safe to drink.',
-    stack: ['Python', 'NumPy', 'Pandas', 'scikit-learn', 'Machine learning', 'Matplotlib'],
+    stack: ['Flutter', 'Dart', 'Lottie', 'Accessibility', 'Testing'],
     repo: github + 'Aqua-Insights',
     image: ['aqua-photo-analysis.webp', 'Aqua Insights photo analysis view from the project repository'],
   },

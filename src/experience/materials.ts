@@ -56,9 +56,10 @@ export function surface(terrain: T.Texture, style: Project['surface'] | 'earth',
   return new T.ShaderMaterial({
     uniforms: {
       kind: {
-        value: ['earth', 'metal', 'garden', 'crystal', 'network', 'lava', 'dune', 'ice', 'gas'].indexOf(
-          style,
-        ),
+        value: [
+          'earth', 'metal', 'garden', 'crystal', 'network', 'lava', 'dune', 'ice', 'gas',
+          'marble', 'mosaic',
+        ].indexOf(style),
       },
       time: { value: 0 },
       terrain: { value: terrain },

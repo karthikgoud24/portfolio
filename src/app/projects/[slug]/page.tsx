@@ -39,9 +39,7 @@ export default async function CaseStudy(props: Props) {
           <h1>{p.title}</h1>
           <p>{p.summary}</p>
           <div className="flex flex-wrap gap-8 mt-7">
-            <External href={p.repo}>
-              {p.slug === 'rag-agent' ? 'Academic notes on GitHub' : 'GitHub repository'}
-            </External>
+            <External href={p.repo}>GitHub repository</External>
             {p.demo && <External href={p.demo}>Live demo</External>}
           </div>
         </header>
@@ -70,6 +68,15 @@ export default async function CaseStudy(props: Props) {
             ))}
           </div>
         </section>
+        {p.origin && (
+          <section id={p.origin.id}>
+            <h2>{p.origin.title}</h2>
+            <div>
+              <p>{p.origin.description}</p>
+              <p><External href={p.origin.source}>Academic notes on GitHub</External></p>
+            </div>
+          </section>
+        )}
         <section>
           <h2>Data flow</h2>
           <ol className="flow">

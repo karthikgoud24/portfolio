@@ -2,11 +2,21 @@
 
 Tested on Windows with Node.js 22.19.0, npm 11.5.2 and the Next.js 16.5.1 production server. Measurements are from localhost. They exclude public network routing, Vercel caching and real visitors.
 
-## Visual review
+## Project and typography update
 
 [Arrival](arrival.webp) · [Phone](phone.webp) · [Project galaxy](projects.webp) · [Crossing](crossing.webp)
 
 ![The project galaxy with four visible worlds](projects.webp)
+
+The production build generated 17 static entries. Lint and type checking passed. Chromium, Firefox and WebKit passed 22 Playwright checks in total. The two skips cover the Chromium-only WebGL failure simulation on the other engines.
+
+All twelve sitemap URLs returned HTTP 200. The ten case studies and the Quick Explore list matched the ten eligible public repositories. The gallery test cycles through all ten planets. Existing RAG Agent links open the relevant section of VisionForge AI, and the retired fork link opens the project list.
+
+Chromium loaded all three typefaces. Across 320, 390, 768, 1366 and 1920 pixel viewport widths, the page had no horizontal overflow and the skill buttons had no overlapping hit areas. The narrowest layout is covered by a browser regression test.
+
+## Earlier visual and performance baseline
+
+The results below refer to the original eight-project build at `0c7c9ba`. The performance measurements have not been repeated for the ten-project update.
 
 The Chromium capture pass produced 34 screenshots. I reviewed chapter framing, navigation, text, planet positions and overflow. The script reported zero horizontal overflows over one pixel, HTTP errors, console errors or uncaught exceptions.
 

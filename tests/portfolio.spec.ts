@@ -180,7 +180,8 @@ test('skill links, lab experiments and keyboard recovery', async ({ page }) => {
   await ready(page);
   await page.getByRole('button', { name: 'AI & ML' }).click();
   await page.getByRole('button', { name: 'RAG', exact: true }).click();
-  await expect(page.locator('.related a')).toHaveCount(2);
+  await expect(page.locator('.related a')).toHaveCount(1);
+  await expect(page.locator('.related a')).toHaveAttribute('href', '/projects/visionforge-ai');
   await jump(page, 'laboratory');
   await page.getByRole('button', { name: 'Sorting visualizer' }).click();
   await page.getByRole('button', { name: 'Step' }).click();
@@ -221,6 +222,52 @@ test('skill links, lab experiments and keyboard recovery', async ({ page }) => {
   await page.getByText('Back to top').click();
   await expect(page.locator('#home')).toBeInViewport();
 });
+test('the galaxy and reading list share the curated repositories', async ({ page }) => {
+  const repos = [
+    'DocuMerge',
+    'NeoGarden-Enhanced',
+    'visionforge-ai',
+    'Taskpilot',
+    'SentinelAI',
+    'riscv-pipeline-simulator-cache-virtualmemory',
+    'Chess-using-AlphaBeta-SSSstar-agent',
+    'Tetris-Using-Expectimax-agent',
+    'Aqua-Insights',
+    'BankingSystem-Project',
+  ];
+  expect(projects.map((p) => p.repo)).toEqual(repos.map((repo) => person.github + '/' + repo));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#projects');
+  await ready(page);
+  await expect(page.locator('.world h3')).toHaveText(projects.map((p) => p.title));
+  for (const project of projects) {
+    await expect(page.locator('.project-foot a')).toHaveAttribute('href', '/projects/' + project.slug);
+    await page.getByLabel('Next project').click();
+  }
+  await expect(page.locator('.world').first()).toHaveAttribute('data-active', 'true');
+  await page.setViewportSize({ width: 320, height: 640 });
+  await jump(page, 'skills');
+  await page.getByRole('button', { name: 'CS fundamentals' }).click();
+  const collisions = await page.locator('.constellation').evaluate((chart) => {
+    const items = [...chart.querySelectorAll('button')];
+    const bounds = items.map((item) => item.getBoundingClientRect());
+    return items.filter((item, i) => {
+      const a = bounds[i];
+      return a.left < 0 || a.right > innerWidth || bounds.some((b, j) =>
+        j !== i && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top
+      );
+    }).map((item) => item.textContent);
+  });
+  expect(collisions).toEqual([]);
+  await page.goto('/explore#projects');
+  await expect(page.locator('#projects article h3')).toHaveText(projects.map((p) => p.title));
+  await page.goto('/projects/rag-agent');
+  await expect(page.locator('h1')).toHaveText('VisionForge AI');
+  await expect(page.locator('#rag-agent')).toBeInViewport();
+  await page.goto('/projects/energymap');
+  await expect(page).toHaveURL(/explore#projects$/);
+});
+
 test('no WebGL still has navigation and case studies', async ({ page }, info) => {
   await page.addInitScript(() => {
     Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', { value: () => null });

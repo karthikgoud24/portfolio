@@ -90,15 +90,22 @@ export function conduct(animate: boolean) {
   document.addEventListener('click', navigate, { signal });
   const context = gsap.context(() => {
     if (!animate) return;
-    if (scrollY < innerHeight * 0.3)
+    if (scrollY < innerHeight * 0.3) {
+      gsap.from('.identity h1 span', {
+        yPercent: 18,
+        stagger: 0.1,
+        duration: 0.8,
+        ease: 'power3.out',
+        clearProps: 'transform',
+      });
       gsap.from('.identity h1 i', {
-        yPercent: 36,
         opacity: 0.12,
         stagger: 0.026,
         duration: 0.72,
         ease: 'power3.out',
         clearProps: 'all',
       });
+    }
     for (const node of document.querySelectorAll('.chapter:not(.hero) h2')) {
       gsap.from(node, {
         y: 25,

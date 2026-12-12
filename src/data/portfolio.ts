@@ -8,7 +8,7 @@ export const person = {
   mission:
     'I build intelligent systems, solve complex engineering problems and transform ideas into meaningful digital experiences.',
   approach:
-    'I like to start with a small, testable question. Can a camera recognise a banknote? Which Python module uses the most energy? Then I build the tools that let someone else see the answer.',
+    'I like to start with a small, testable question. Can a camera recognise a banknote? Where does a processor lose cycles? Then I build the tools that let someone else see the answer.',
   email: 'cs24b011@iittp.ac.in',
   phone: '+91 90007 40892',
   resume: '/Karthik-Goud-Resume.pdf',
@@ -65,8 +65,8 @@ export const journey = [
   [
     '2026',
     'Systems and machine learning',
-    'Profiled Python modules with EnergyMap, worked on SentinelAI and completed Amazon ML Summer School.',
+    'Co-built a RISC-V pipeline simulator, wrote search agents for chess and Tetris, worked on SentinelAI and completed Amazon ML Summer School.',
   ],
-  ['Dec 2026', 'Documents and local AI', 'Published DocuMerge and VisionForge AI on GitHub.'],
+  ['Dec 2026', 'Automation and local AI', 'Published DocuMerge, TaskPilot and VisionForge AI on GitHub.'],
   ['2028', 'Expected graduation', 'B.Tech in Computer Science and Engineering, IIT Tirupati.'],
 ] as const;

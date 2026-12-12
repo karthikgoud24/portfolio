@@ -60,6 +60,18 @@ void main(){
     emission=vec3(1.,.19,.012)*pow(1.-abs(f.r-.62),63.)*1.9;
   }else if(kind==8.||kind==6.){
     c*=.7+.38*sin(uv.y*94.+f.r*6.)+.16*sin(uv.y*300.+f.g*2.);
+  }else if(kind==9.){
+    float stone=texture2D(terrain,uv*vec2(5.,3.)+f.r*.48).r;
+    float seam=f.r+stone*.26;
+    c=mix(vec3(.024,.035,.06),tint*(.63+stone*.6),smoothstep(.55,.65,seam));
+    emission=vec3(.96,.52,.13)*exp(-abs(seam-.59)*110.)*.7;
+  }else if(kind==10.){
+    vec2 cells=uv*vec2(36.,22.);
+    float tile=texture2D(terrain,(floor(cells)+.5)/32.).r;
+    vec2 border=abs(fract(cells)-.5);
+    float face=1.-smoothstep(.405,.495,max(border.x,border.y));
+    c=mix(vec3(.08,.02,.18),tint,smoothstep(.27,.78,tile))*face;
+    emission=tint*face*smoothstep(.6,.76,tile)*(.54+.38*sin(time+tile*10.+uv.y*9.));
   }
   float bevel=(rough-.5)*.16*detail;
   c*=.025+light*(1.09+bevel);

@@ -185,14 +185,19 @@ dialog > p {
   color: var(--tint);
 }
 .world h3 {
-  font-size: clamp(1.18rem, 1.52vw, 2.6rem);
-  margin-top: clamp(1.65rem, 4.5vh, 5.5rem);
+  font-size: clamp(1.12rem, 1.47vw, 2.6rem);
+  margin-top: clamp(1.65rem, 4.2vh, 5.5rem);
+  max-width: 94%;
 }
-.world small,
-.project-buttons span {
-  letter-spacing: 0.075em;
-  color: var(--silver);
-  margin-top: 0.5em;
+.world small {
+  font-size: clamp(0.88rem, 1vw, 1.42rem);
+  font-weight: 450;
+  letter-spacing: 0.005em;
+  color: #cfdbed;
+  line-height: 1.35;
+  margin-top: 0.42em;
+  text-wrap: balance;
+  text-shadow: 0 1px 5px #02040a;
 }
 .project-foot {
   display: flex;
@@ -208,8 +213,9 @@ dialog > p {
   gap: 1.2em;
 }
 .project-buttons span {
-  margin: 0;
   white-space: nowrap;
+  color: var(--silver);
+  font-variant-numeric: tabular-nums;
 }
 .passage {
   height: 135svh;
@@ -324,7 +330,10 @@ html:is([data-mode='reduced'], [data-mode='still'], [data-mode='unavailable']) .
   align-content: start;
   gap: 11px;
   transform: translate3d(-50%, -9px, var(--depth));
-  min-width: 44px;
+  width: max-content;
+  min-width: 52px;
+  max-width: min(28vw, 17ch);
+  text-wrap: balance;
   min-height: 44px;
   font-size: clamp(0.8rem, 1vw, 1.5rem);
   text-shadow:
